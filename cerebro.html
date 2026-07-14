@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Cérebro</title>
+<style>
+  :root{
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --bg: #05070d;
+    --panel: #0b1220;
+    --panel2: #0e1626;
+    --text: #e6f1ff;
+    --muted: #7c8aa5;
+    --border: rgba(0,212,255,0.18);
+  }
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; padding:0; height:100%; width:100%;
+    background: radial-gradient(ellipse at 50% 0%, #0a1428 0%, #05070d 60%, #020308 100%);
+    color: var(--text);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", "Roboto Mono", monospace;
+    overflow-x: hidden;
+  }
+  .hidden{ display:none !important; }
+
+  /* ===== BOOT SCREEN ===== */
+  #boot-screen{
+    position:fixed; inset:0; z-index:100;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background: #05070d;
+    transition: opacity 0.5s ease;
+  }
+  #boot-screen.fade-out{ opacity:0; }
+  .brand-title{
+    font-size: clamp(2.2rem, 9vw, 5.5rem);
+    font-weight:700; letter-spacing: 0.15em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip:text; color:transparent;
+    text-align:center; margin:0; padding: 0 1rem;
+  }
+  .brand-rule{
+    width: min(420px, 70vw); height:2px; margin: 1.4rem 0;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+  }
+  .boot-sync{
+    color: var(--accent); letter-spacing:0.3em; font-size:0.85rem;
+    animation: blink 1.1s ease-in-out infinite;
+  }
+  .boot-version{
+    margin-top:2.2rem; color: var(--muted); font-size:0.75rem; letter-spacing:0.2em;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.15;} }
+
+  /* ===== ACTIVATION SCREEN ===== */
+  #activation-screen{
+    position:fixed; inset:0; z-index:90;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background: #05070d;
+    gap: 2rem;
+  }
+  #btn-activate{
+    font-family:inherit; font-size:1rem; letter-spacing:0.15em;
+    padding: 0.9rem 2.2rem; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color:#05070d; font-weight:700; border:none; cursor:pointer;
+    box-shadow: 0 0 30px rgba(0,212,255,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #btn-activate:hover{ transform: translateY(-2px); box-shadow: 0 0 45px rgba(0,212,255,0.55); }
+  .activate-hint{ color: var(--muted); font-size:0.75rem; letter-spacing:0.25em; }
+
+  /* ===== APP ===== */
+  #app{
+    min-height:100%; display:flex; flex-direction:column; align-items:center;
+    padding: 1.2rem 1rem 3rem;
+  }
+  .topbar{
+    width:100%; max-width: 980px; display:flex; gap:0.6rem; align-items:center;
+    margin-bottom: 1.2rem; flex-wrap:wrap;
+  }
+  #api-key-input{
+    flex:1; min-width:180px; background: var(--panel); border:1px solid var(--border);
+    color: var(--text); padding:0.6rem 0.8rem; border-radius:8px; font-family:inherit; font-size:0.8rem;
+  }
+  .topbar-label{ color: var(--muted); font-size:0.7rem; letter-spacing:0.1em; white-space:nowrap; }
+
+  .app-name{
+    font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight:700; letter-spacing:0.12em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin: 0.4rem 0 1.4rem;
+  }
+
+  #orb{
+    width: 190px; height:190px; border-radius:50%; position:relative; cursor:pointer;
+    background: radial-gradient(circle at 35% 30%, #1de3ff 0%, var(--accent) 40%, var(--accent2) 85%);
+    box-shadow: 0 0 60px rgba(0,212,255,0.45), inset 0 0 40px rgba(255,255,255,0.15);
+    margin-bottom: 1.4rem;
+  }
+  #orb.idle{ animation: orb-idle 3.2s ease-in-out infinite; }
+  #orb.listening{ animation: orb-listening 1.1s ease-in-out infinite; }
+  #orb.thinking{ animation: orb-thinking 0.5s ease-in-out infinite; }
+  #orb.speaking{ animation: orb-speaking 0.9s ease-in-out infinite; }
+  @keyframes orb-idle{ 0%,100%{ transform:scale(1); opacity:0.9; } 50%{ transform:scale(1.045); opacity:1; } }
+  @keyframes orb-listening{ 0%,100%{ transform:scale(1); box-shadow:0 0 60px rgba(0,212,255,0.45);} 50%{ transform:scale(1.12); box-shadow:0 0 90px rgba(0,212,255,0.75);} }
+  @keyframes orb-thinking{ 0%,100%{ transform:scale(0.96);} 50%{ transform:scale(1.08);} }
+  @keyframes orb-speaking{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.06);} }
+
+  .line{ max-width: 640px; width:100%; text-align:center; margin: 0.15rem 0; font-size:0.95rem; padding: 0 1rem; min-height:1.3em; }
+  #user-line{ color: var(--accent); }
+  #assistant-line{ color: var(--text); font-weight:600; }
+  #status-line{ color: var(--muted); font-size:0.75rem; letter-spacing:0.1em; margin-top:0.3rem; margin-bottom:1.2rem; }
+
+  .controls{ display:flex; gap:0.6rem; align-items:center; width:100%; max-width:640px; padding:0 1rem; flex-wrap:wrap; justify-content:center; margin-bottom:2rem; }
+  #text-input{
+    flex:1; min-width:180px; background: var(--panel); border:1px solid var(--border);
+    color: var(--text); padding:0.7rem 1rem; border-radius:10px; font-family:inherit; font-size:0.85rem;
+  }
+  .round-btn{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--border);
+    background: var(--panel); color: var(--accent); font-size:1.1rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition: background 0.15s ease;
+  }
+  .round-btn:hover{ background: var(--panel2); }
+
+  /* ===== SECOND BRAIN ===== */
+  #brain-panel{ width:100%; max-width: 980px; }
+  .brain-topbar{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.6rem;
+    border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; margin-bottom: 0.6rem;
+  }
+  .brain-title{ font-size:1rem; font-weight:700; letter-spacing:0.08em; color: var(--text); }
+  .brain-subtitle{ color: var(--muted); font-size:0.72rem; margin-top:0.2rem; }
+  .brain-right{ display:flex; align-items:center; gap:0.6rem; }
+  #graph-counts{ color: var(--accent); font-size:0.75rem; }
+  .icon-btn{
+    background: var(--panel); border:1px solid var(--border); color: var(--accent);
+    width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:1rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .icon-btn:hover{ background: var(--panel2); }
+
+  #graph-container{ width:100%; aspect-ratio: 1000/540; }
+  #graph-container svg{ width:100%; height:100%; display:block; }
+
+  .edge-flow{ stroke-dashoffset:0; animation: dash-flow 3s linear infinite; }
+  @keyframes dash-flow{ to{ stroke-dashoffset: -140; } }
+  .core-pulse{ animation: core-breathe 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes core-breathe{ 0%,100%{ transform: scale(1); opacity:0.95; } 50%{ transform: scale(1.08); opacity:1; } }
+  .core-emoji{ pointer-events:none; }
+  .node-ring{ animation: ring-breathe 2.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes ring-breathe{ 0%,100%{ opacity:0.25; transform:scale(1);} 50%{ opacity:0.65; transform:scale(1.18);} }
+  .node-label{ pointer-events:none; user-select:none; }
+  .node circle{ transition: filter 0.2s ease; }
+  .node:hover circle{ filter: brightness(1.3); }
+  .node-flash{ animation: node-flash-anim 1.2s ease-out; }
+  @keyframes node-flash-anim{ 0%{ filter: brightness(1);} 30%{ filter: brightness(2.6);} 100%{ filter: brightness(1);} }
+
+  #legend{ display:flex; flex-wrap:wrap; gap:0.9rem; align-items:center; margin-top:0.6rem; padding-top:0.7rem; border-top:1px solid var(--border); font-size:0.72rem; color: var(--muted); }
+  .legend-item{ display:flex; align-items:center; gap:0.35rem; }
+  .legend-dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .legend-check{ margin-left:auto; color:#10b981; }
+
+  /* ===== EDITOR MODAL ===== */
+  #editor-overlay{
+    position:fixed; inset:0; background: rgba(2,4,10,0.75); backdrop-filter: blur(3px);
+    display:flex; align-items:center; justify-content:center; z-index:200; padding:1rem;
+  }
+  #editor-modal{
+    width: min(420px, 100%); background: var(--panel); border:1px solid var(--border);
+    border-radius:12px; padding:1.2rem; display:flex; flex-direction:column; gap:0.6rem;
+  }
+  #editor-modal h3{ margin:0 0 0.4rem; color: var(--accent); font-size:0.95rem; }
+  #editor-modal label{ font-size:0.7rem; color: var(--muted); letter-spacing:0.05em; }
+  #editor-modal input, #editor-modal select, #editor-modal textarea{
+    width:100%; background: var(--panel2); border:1px solid var(--border); color: var(--text);
+    padding:0.55rem 0.7rem; border-radius:8px; font-family:inherit; font-size:0.85rem;
+  }
+  #editor-modal textarea{ min-height:90px; resize:vertical; }
+  .editor-actions{ display:flex; gap:0.5rem; margin-top:0.6rem; flex-wrap:wrap; }
+  .editor-actions button{
+    flex:1; padding:0.6rem; border-radius:8px; border:1px solid var(--border); cursor:pointer;
+    font-family:inherit; font-size:0.8rem; background: var(--panel2); color: var(--text);
+  }
+  #editor-save{ background: linear-gradient(90deg, var(--accent), var(--accent2)); color:#05070d; font-weight:700; border:none; }
+  #editor-delete{ color:#ff5547; }
+
+  @media (max-width: 560px){
+    #orb{ width:150px; height:150px; }
+    .brain-right{ width:100%; justify-content:space-between; }
+  }
+</style>
+</head>
+<body>
+
+<div id="boot-screen">
+  <h1 class="brand-title" id="boot-name">CÉREBRO</h1>
+  <div class="brand-rule"></div>
+  <div class="boot-sync">SINCRONIZANDO DADOS...</div>
+  <div class="boot-version">v5.0 · REBUILD</div>
+</div>
+
+<div id="activation-screen" class="hidden">
+  <h1 class="brand-title" id="activate-name">CÉREBRO</h1>
+  <button id="btn-activate">► ATIVAR SISTEMA</button>
+  <div class="activate-hint">CLIQUE PARA INICIAR</div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="topbar">
+    <span class="topbar-label">ANTHROPIC API KEY</span>
+    <input id="api-key-input" type="password" placeholder="cole sua chave aqui (sk-ant-...)">
+  </div>
+
+  <div class="app-name" id="app-header-name">CÉREBRO</div>
+
+  <div id="orb" class="idle"></div>
+
+  <div class="line" id="user-line"></div>
+  <div class="line" id="assistant-line"></div>
+  <div class="line" id="status-line">Clique em ATIVAR SISTEMA pra começar.</div>
+
+  <div class="controls">
+    <button class="round-btn" id="btn-mic" title="Falar">🎙️</button>
+    <input id="text-input" type="text" placeholder="ou digite e tecle Enter">
+    <button class="round-btn" id="btn-stop" title="Interromper fala">⏹</button>
+  </div>
+
+  <div id="brain-panel">
+    <div class="brain-topbar">
+      <div>
+        <div class="brain-title">🧠 SECOND BRAIN</div>
+        <div class="brain-subtitle">O contexto que personaliza cada resposta do Cérebro</div>
+      </div>
+      <div class="brain-right">
+        <span id="graph-counts">0 notas · 0 áreas</span>
+        <button class="icon-btn" id="btn-add-note" title="Nova nota">＋</button>
+        <button class="icon-btn" id="btn-reload" title="Recarregar grafo">⟳</button>
+      </div>
+    </div>
+    <div id="graph-container"></div>
+    <div id="legend"></div>
+  </div>
+</div>
+
+<div id="editor-overlay" class="hidden">
+  <div id="editor-modal">
+    <h3 id="editor-heading">Nota</h3>
+    <label>Título</label>
+    <input id="editor-title" type="text">
+    <label>Área</label>
+    <select id="editor-area"></select>
+    <label>Conteúdo</label>
+    <textarea id="editor-body"></textarea>
+    <div class="editor-actions">
+      <button id="editor-cancel">Cancelar</button>
+      <button id="editor-delete">Excluir</button>
+      <button id="editor-save">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ CONFIG ============ */
+  const CONFIG = {
+    name: "Cérebro",
+    address: "Mano",
+    themeColor: "#00d4ff",
+    persona: "descontraído",
+    wakeWord: "ei cerebro",
+    voiceGender: "masculina",
+    model: "claude-sonnet-5"
+  };
+
+  const AREA = {
+    metas:       { label: "Metas",       color: "#fbbf24" },
+    trabalho:    { label: "Carreira",    color: "#ff5547" },
+    projetos:    { label: "Projetos",    color: "#8b7cff" },
+    financas:    { label: "Finanças",    color: "#f7931a" },
+    aprendizado: { label: "Aprendizado", color: "#2dd4ff" },
+    saude:       { label: "Saúde",       color: "#10b981" },
+    relacoes:    { label: "Relações",    color: "#ec4899" },
+    meta:        { label: "Perfil",      color: "#8a90a6" }
+  };
+
+  const DEFAULT_NOTES = [
+    { id:"n_voce", area:"meta", title:"Sobre Mim",
+      body:"Ricardo Aguiar, 50 anos, servidor público, coordenador de fiscalização do CRECI Paraná (CRECI-PR). Mora em Curitiba, Brasil." },
+    { id:"n_metas_curto", area:"metas", title:"Oratória",
+      body:"Meta de curto prazo (3 a 6 meses): fazer um curso de oratória para se desenvolver melhor nas falas e se posicionar melhor profissionalmente." },
+    { id:"n_metas_longo", area:"metas", title:"Verbo Bruto Reconhecido",
+      body:"Meta de longo prazo (1 a 3 anos): tornar o projeto Verbo Bruto reconhecido, ajudando pessoas a encontrar o caminho da verdade através da palavra e da música, apontando para Cristo." },
+    { id:"n_carreira", area:"trabalho", title:"CRECI-PR",
+      body:"Coordenador adjunto do departamento de fiscalização do CRECI Paraná. Toca projetos de melhoria, já usa IA no dia a dia e quer automatizar e otimizar cada vez mais. Quer crescer em conhecimento, ter um trabalho mais dinâmico, apoiando o corpo de agentes fiscais que coordena e assessorando a alta gestão do CRECI-PR." },
+    { id:"n_rotina_fiscal", area:"trabalho", title:"Rotina Fiscalização",
+      body:"Atende fiscais, expede ofícios, cria ordens de serviço e atende denúncias da ouvidoria diariamente." },
+    { id:"n_audiencias", area:"trabalho", title:"Audiências e Oitivas",
+      body:"Participa de audiências de instrução nos juizados criminais e oitivas na polícia civil; precisa de cuidado no agendamento para não perder prazos junto ao Ministério Público do Paraná." },
+    { id:"n_verbo_bruto", area:"projetos", title:"Verbo Bruto",
+      body:"Projeto de proclamação cristã cinematográfica que usa música, narrativa, imagem e a Palavra de Deus pra conduzir pessoas a um encontro com Cristo. Estética Gospel Noir: preto e branco, contraste extremo, grão intenso, estradas e desertos. O rosto do projeto é o Mensageiro, um peregrino com barba cheia, cabelo longo, chapéu western e sobretudo desgastado, sempre com sua moto (o cavalo de ferro da jornada). Voz masculina, barítono, rouca e pausada. Música Dark Americana, Outlaw Country, Folk Cinematográfico. Leituras bíblicas fiéis à NVI, começando pelo Evangelho de Mateus. Princípio central: 'o Verbo não explica, ele decreta'. Estratégia atual é transformar cada música numa campanha narrativa de vários conteúdos. Objetivo maior: formar um ecossistema completo de proclamação (músicas, vídeos, álbuns, documentários, livros, séries) que conduza as pessoas a contemplar Cristo e permanecer nEle." },
+    { id:"n_automacao_vb", area:"projetos", title:"Automação Verbo Bruto",
+      body:"Pipeline automatizado via n8n: a partir de um simples comando, gera os vídeos, edita, escreve as descrições das postagens e programa a publicação semanal do conteúdo e das músicas nas redes sociais." },
+    { id:"n_paraguai", area:"projetos", title:"Paraguai Foco",
+      body:"Canal de vídeos sobre a realidade de vida no Paraguai. Atualmente pausado, com o foco dedicado ao Verbo Bruto." },
+    { id:"n_financas", area:"financas", title:"Reorganização Financeira",
+      body:"Mora de aluguel; salário bom mas custo de vida alto. Consórcio recém-adquirido para aquisição de casa própria. Tem dívidas a honrar para melhorar a linha de crédito e quer montar um plano de pagamento pra reorganizar a vida financeira de forma saudável." },
+    { id:"n_aprendizado", area:"aprendizado", title:"Oratória e Gestão Pública",
+      body:"Formação superior e pós-graduação em Gestão Pública. Foco atual de estudo é oratória: desenvolver apresentações, palestras e a forma de lidar com o público." },
+    { id:"n_saude", area:"saude", title:"Calistenia e Sono",
+      body:"Praticava calistenia e precisa retomar a prática. Sono irregular por causa do Verbo Bruto, dormindo tarde; a meta é voltar a dormir 8 horas com a automação liberando tempo. Alimentação fraca ultimamente, pouco apetite." },
+    { id:"n_familia", area:"relacoes", title:"Família",
+      body:"Esposa Elisângela. Filhos: Tiago Lucas de Aguiar (primogênito), Dominique de Aguiar (filha mais velha), Talita Lavime de Aguiar (filha do meio), e João Vitor, filho falecido em 9 de maio aos 23 anos — luto recente e presente na vida pessoal." },
+    { id:"n_amigo", area:"relacoes", title:"Isaías Aquino",
+      body:"Amigo-chave e parceiro de trabalho no dia a dia." }
+  ];
+
+  const DEFAULT_REL = [
+    ["n_voce","n_carreira"],
+    ["n_voce","n_familia"],
+    ["n_voce","n_metas_longo"],
+    ["n_metas_curto","n_aprendizado"],
+    ["n_metas_curto","n_carreira"],
+    ["n_metas_longo","n_verbo_bruto"],
+    ["n_metas_longo","n_automacao_vb"],
+    ["n_metas_longo","n_saude"],
+    ["n_verbo_bruto","n_automacao_vb"],
+    ["n_verbo_bruto","n_paraguai"],
+    ["n_carreira","n_rotina_fiscal"],
+    ["n_carreira","n_audiencias"],
+    ["n_carreira","n_financas"],
+    ["n_saude","n_automacao_vb"],
+    ["n_saude","n_familia"],
+    ["n_familia","n_amigo"],
+    ["n_aprendizado","n_carreira"]
+  ];
+
+  /* ============ STATE ============ */
+  let NOTES = [];
+  let RELATIONS = [];
+  let edgesGlobal = [];
+  let pulses = [];
+  let apiKey = localStorage.getItem("anthropic_key") || "";
+  let sessionMessages = [];
+  let recognition = null;
+  let listening = false;
+  let busy = false;
+  let activated = false;
+  let micDenied = false;
+  let voices = [];
+  let editingId = null;
+
+  /* ============ STORAGE ============ */
+  function loadNotes(){
+    const raw = localStorage.getItem("jarvis_notes");
+    if(raw){ try{ const p = JSON.parse(raw); if(Array.isArray(p) && p.length) return p; }catch(e){} }
+    return DEFAULT_NOTES.map(n=>Object.assign({}, n));
+  }
+  function saveNotes(){ localStorage.setItem("jarvis_notes", JSON.stringify(NOTES)); }
+  function loadRelations(){
+    const raw = localStorage.getItem("jarvis_rel");
+    if(raw){ try{ const p = JSON.parse(raw); if(Array.isArray(p)) return p; }catch(e){} }
+    return DEFAULT_REL.map(p=>p.slice());
+  }
+  function saveRelations(){ localStorage.setItem("jarvis_rel", JSON.stringify(RELATIONS)); }
+
+  /* ============ UTIL ============ */
+  function normalize(s){
+    return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").trim();
+  }
+  function escapeXml(s){
+    return String(s).replace(/[<>&"']/g, function(c){
+      return { "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&apos;" }[c];
+    });
+  }
+  function setStatus(t){ document.getElementById("status-line").textContent = t; }
+  function showUserLine(t){ document.getElementById("user-line").textContent = t; }
+  function showAssistantLine(t){ document.getElementById("assistant-line").textContent = t; }
+
+  /* ============ ORB ============ */
+  function setOrbState(state){
+    const orb = document.getElementById("orb");
+    orb.classList.remove("idle","listening","thinking","speaking");
+    orb.classList.add(state);
+  }
+  function updateIdleListeningState(){
+    if(busy) return;
+    setOrbState(listening ? "listening" : "idle");
+  }
+
+  /* ============ GRAPH RENDER ============ */
+  function computeConnections(){
+    const map = {};
+    NOTES.forEach(n=>{ map[n.id] = 0; });
+    RELATIONS.forEach(function(pair){
+      const a = pair[0], b = pair[1];
+      if(map[a] != null) map[a]++;
+      if(map[b] != null) map[b]++;
+    });
+    return map;
+  }
+
+  function renderGraph(){
+    const container = document.getElementById("graph-container");
+    const notes = NOTES;
+    const n = notes.length;
+    const cx = 500, cy = 250, rx = 400, ry = 175;
+    const positions = {};
+    notes.forEach(function(note, i){
+      const angle = (n>0 ? (i/n) : 0) * Math.PI * 2 - Math.PI/2;
+      positions[note.id] = { x: cx + rx*Math.cos(angle), y: cy + ry*Math.sin(angle) };
+    });
+    const connCount = computeConnections();
+
+    const validRel = RELATIONS.filter(function(pair){ return positions[pair[0]] && positions[pair[1]]; });
+    edgesGlobal = validRel.map(function(pair){
+      const A = positions[pair[0]], B = positions[pair[1]];
+      const mx = (A.x+B.x)/2, my = (A.y+B.y)/2;
+      const cxp = mx + (cx-mx)*0.35, cyp = my + (cy-my)*0.35;
+      return { A:A, B:B, C:{x:cxp,y:cyp} };
+    });
+
+    const parts = [];
+    parts.push('<defs>'+
+      '<radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">'+
+        '<stop offset="0%" stop-color="#d8b4fe"/>'+
+        '<stop offset="55%" stop-color="#7c3aed"/>'+
+        '<stop offset="100%" stop-color="#2e1065"/>'+
+      '</radialGradient>'+
+      '<linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">'+
+        '<stop offset="0%" stop-color="#7c3aed"/>'+
+        '<stop offset="100%" stop-color="#00d4ff"/>'+
+      '</linearGradient>'+
+      '<filter id="glow" x="-120%" y="-120%" width="340%" height="340%">'+
+        '<feGaussianBlur stdDeviation="6" result="blur"/>'+
+        '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'+
+      '</filter>'+
+    '</defs>');
+
+    notes.forEach(function(note){
+      const p = positions[note.id];
+      const color = (AREA[note.area]||AREA.meta).color;
+      parts.push('<line x1="'+cx+'" y1="'+cy+'" x2="'+p.x+'" y2="'+p.y+'" stroke="'+color+'" stroke-opacity="0.15" stroke-width="1"/>');
+    });
+
+    edgesGlobal.forEach(function(e){
+      const d = "M "+e.A.x+" "+e.A.y+" Q "+e.C.x+" "+e.C.y+" "+e.B.x+" "+e.B.y;
+      parts.push('<path d="'+d+'" fill="none" stroke="url(#edgeGrad)" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="6 8" class="edge-flow"/>');
+    });
+
+    for(let i=0;i<12;i++){
+      parts.push('<circle id="pulse-'+i+'" r="3.2" fill="#ffffff" opacity="0" filter="url(#glow)"/>');
+    }
+
+    parts.push('<circle cx="'+cx+'" cy="'+cy+'" r="42" fill="url(#coreGrad)" filter="url(#glow)" class="core-pulse"/>');
+    parts.push('<text x="'+cx+'" y="'+(cy+9)+'" text-anchor="middle" font-size="28" class="core-emoji">\u{1F9E0}</text>');
+
+    notes.forEach(function(note){
+      const p = positions[note.id];
+      const color = (AREA[note.area]||AREA.meta).color;
+      const conn = connCount[note.id] || 0;
+      const r = Math.min(34, 16 + conn*3);
+      parts.push('<g class="node" data-id="'+note.id+'">'+
+        '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(r+6)+'" fill="none" stroke="'+color+'" stroke-width="1.5" class="node-ring"/>'+
+        '<circle id="node-circ-'+note.id+'" cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="'+color+'" opacity="0.92"/>'+
+        '<text x="'+p.x+'" y="'+(p.y+r+16)+'" text-anchor="middle" font-size="12" fill="#e6f1ff" class="node-label">'+escapeXml(note.title)+'</text>'+
+      '</g>');
+    });
+
+    container.innerHTML = '<svg viewBox="0 0 1000 540" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">'+parts.join('')+'</svg>';
+
+    Array.prototype.forEach.call(container.querySelectorAll(".node"), function(g){
+      g.addEventListener("click", function(){ openEditor(g.getAttribute("data-id")); });
+    });
+
+    renderLegend();
+    updateCounts();
+    initPulses();
+  }
+
+  function initPulses(){
+    pulses = [];
+    for(let i=0;i<12;i++){
+      pulses.push({ edgeIdx: randomEdge(), t: Math.random(), speed: 0.0018 + Math.random()*0.003 });
+    }
+  }
+  function randomEdge(){
+    if(edgesGlobal.length === 0) return -1;
+    return Math.floor(Math.random()*edgesGlobal.length);
+  }
+  function animatePulses(){
+    requestAnimationFrame(animatePulses);
+    if(edgesGlobal.length === 0) return;
+    pulses.forEach(function(p, i){
+      if(p.edgeIdx < 0 || p.edgeIdx >= edgesGlobal.length) p.edgeIdx = randomEdge();
+      const e = edgesGlobal[p.edgeIdx];
+      if(!e) return;
+      p.t += p.speed;
+      if(p.t >= 1){ p.t = 0; p.edgeIdx = randomEdge(); }
+      const t = p.t;
+      const x = (1-t)*(1-t)*e.A.x + 2*(1-t)*t*e.C.x + t*t*e.B.x;
+      const y = (1-t)*(1-t)*e.A.y + 2*(1-t)*t*e.C.y + t*t*e.B.y;
+      const op = Math.sin(t*Math.PI);
+      const el = document.getElementById("pulse-"+i);
+      if(el){
+        el.setAttribute("cx", x);
+        el.setAttribute("cy", y);
+        el.setAttribute("opacity", op.toFixed(2));
+      }
+    });
+  }
+
+  function flashNode(id){
+    const el = document.getElementById("node-circ-"+id);
+    if(!el) return;
+    el.classList.remove("node-flash");
+    void el.getBoundingClientRect();
+    el.classList.add("node-flash");
+    setTimeout(function(){ el.classList.remove("node-flash"); }, 1300);
+  }
+
+  function renderLegend(){
+    const areas = [];
+    NOTES.forEach(function(n){ if(areas.indexOf(n.area) === -1) areas.push(n.area); });
+    const el = document.getElementById("legend");
+    let html = areas.map(function(a){
+      const info = AREA[a] || AREA.meta;
+      return '<span class="legend-item"><span class="legend-dot" style="background:'+info.color+'"></span>'+info.label+'</span>';
+    }).join("");
+    html += '<span class="legend-check">✓ contexto injetado em todos os comandos do '+CONFIG.name+'</span>';
+    el.innerHTML = html;
+  }
+
+  function updateCounts(){
+    const n = NOTES.length;
+    const areas = {};
+    NOTES.forEach(function(note){ areas[note.area] = true; });
+    document.getElementById("graph-counts").textContent = n + " notas · " + Object.keys(areas).length + " áreas";
+  }
+
+  /* ============ EDITOR ============ */
+  function populateAreaSelect(){
+    const sel = document.getElementById("editor-area");
+    sel.innerHTML = Object.keys(AREA).map(function(k){
+      return '<option value="'+k+'">'+AREA[k].label+'</option>';
+    }).join("");
+  }
+  function openEditor(id){
+    editingId = id;
+    const note = id ? NOTES.find(function(n){ return n.id === id; }) : null;
+    document.getElementById("editor-heading").textContent = note ? "Editar Nota" : "Nova Nota";
+    document.getElementById("editor-title").value = note ? note.title : "";
+    document.getElementById("editor-area").value = note ? note.area : "meta";
+    document.getElementById("editor-body").value = note ? note.body : "";
+    document.getElementById("editor-delete").style.display = note ? "block" : "none";
+    document.getElementById("editor-overlay").classList.remove("hidden");
+  }
+  function closeEditor(){
+    document.getElementById("editor-overlay").classList.add("hidden");
+    editingId = null;
+  }
+
+  /* ============ SPEECH: TTS ============ */
+  function loadVoices(){ voices = speechSynthesis.getVoices(); }
+  function pickVoice(){
+    const pt = voices.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf("pt") === 0; });
+    if(pt.length === 0) return null;
+    const maleHints = ["male","masculin","daniel","felipe","ricardo","antonio","joaquim"];
+    const femaleHints = ["female","femin","luciana","maria","joana","vitoria","catarina"];
+    const hints = CONFIG.voiceGender === "masculina" ? maleHints : femaleHints;
+    const match = pt.find(function(v){
+      const nm = v.name.toLowerCase();
+      return hints.some(function(h){ return nm.indexOf(h) !== -1; });
+    });
+    return match || pt[0];
+  }
+  function speak(text, onEnd){
+    if(!text){ if(onEnd) onEnd(); return; }
+    try{ speechSynthesis.cancel(); }catch(e){}
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "pt-BR";
+    const v = pickVoice();
+    if(v) u.voice = v;
+    let done = false;
+    function finish(){ if(done) return; done = true; if(onEnd) onEnd(); }
+    u.onend = finish;
+    u.onerror = finish;
+    speechSynthesis.speak(u);
+  }
+
+  /* ============ SPEECH: STT ============ */
+  function setupRecognition(){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      setStatus("Reconhecimento de voz não é suportado neste navegador.");
+      return;
+    }
+    recognition = new SR();
+    recognition.lang = "pt-BR";
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    recognition.onresult = function(e){
+      const idx = e.resultIndex;
+      const res = e.results[idx];
+      if(!res) return;
+      const transcript = res[0].transcript.trim();
+      if(transcript) handleTranscript(transcript);
+    };
+    recognition.onerror = function(e){
+      if(e.error === "not-allowed" || e.error === "service-not-allowed"){
+        micDenied = true;
+        const msg = "Permissão de microfone negada. Libere o microfone nas configurações do navegador.";
+        setStatus(msg);
+      }
+    };
+    recognition.onend = function(){
+      listening = false;
+      updateIdleListeningState();
+      if(!busy && !micDenied) startRecognitionSafe();
+    };
+  }
+
+  function startRecognitionSafe(){
+    if(!recognition || micDenied) return;
+    try{
+      recognition.start();
+      listening = true;
+      updateIdleListeningState();
+    }catch(err){
+      /* already started ou outro erro transitório - ignora */
+    }
+  }
+
+  function resumeListening(){
+    if(recognition && !listening && !micDenied) startRecognitionSafe();
+  }
+
+  function extractAfterWake(text){
+    const normText = normalize(text);
+    const wake = normalize(CONFIG.wakeWord);
+    const i = normText.indexOf(wake);
+    if(i < 0) return "";
+    return text.slice(i + wake.length).trim().replace(/^[,.\-]\s*/, "").trim();
+  }
+
+  function handleTranscript(text){
+    if(busy) return;
+    const norm = normalize(text);
+    const wake = normalize(CONFIG.wakeWord);
+
+    if(!activated){
+      if(norm.indexOf(wake) !== -1){
+        const rawAfter = extractAfterWake(text);
+        if(rawAfter && rawAfter.length > 2){
+          activated = false;
+          sendToClaude(rawAfter);
+        } else {
+          activated = true;
+          setStatus("Diga seu comando.");
+        }
+      }
+      return;
+    }
+
+    activated = false;
+    sendToClaude(text);
+  }
+
+  /* ============ CLAUDE ============ */
+  function groupNotesByArea(){
+    const groups = {};
+    NOTES.forEach(function(note){
+      if(!groups[note.area]) groups[note.area] = [];
+      groups[note.area].push(note);
+    });
+    let out = "";
+    Object.keys(groups).forEach(function(areaKey){
+      const info = AREA[areaKey] || AREA.meta;
+      out += "\n## " + info.label + "\n";
+      groups[areaKey].forEach(function(n){
+        out += "- " + n.title + ": " + n.body + "\n";
+      });
+    });
+    return out;
+  }
+
+  function buildSystemPrompt(){
+    const personaLine = "Você é " + CONFIG.name + ", um assistente de voz pessoal com personalidade " + CONFIG.persona + ". Você trata o usuário por \"" + CONFIG.address + "\" e fala sempre em português do Brasil.";
+    const styleLine = "Suas respostas são sempre curtas (2 a 4 frases), pensadas para serem faladas em voz alta: sem emojis, sem markdown, sem listas, texto corrido e natural.";
+    const brainIntro = "Este é o SECOND BRAIN de " + CONFIG.address + " — tudo que você sabe sobre a vida dele. Use isso para personalizar TODA resposta, como se realmente o conhecesse:";
+    const brainText = groupNotesByArea();
+    const memoryProtocol = "Protocolo de memória viva: se " + CONFIG.address + " revelar algo novo e duradouro sobre a vida dele (uma meta, um projeto, uma mudança, um fato importante), termine sua resposta com uma linha adicional no formato EXATO [[SAVE:area|titulo|texto]], onde area é uma destas: metas, trabalho, projetos, financas, aprendizado, saude, relacoes, meta. Se já existir uma nota com esse título, ela será atualizada; senão, uma nova nasce. Inclua essa linha SOMENTE quando houver algo realmente novo e relevante — não abuse.";
+    return personaLine + "\n" + styleLine + "\n\n" + brainIntro + "\n" + brainText + "\n" + memoryProtocol;
+  }
+
+  function processSaveTags(text){
+    const re = /\[\[SAVE:([a-z_]+)\|([^|]+)\|([\s\S]+?)\]\]/;
+    const m = text.match(re);
+    if(m){
+      const area = AREA[m[1].trim()] ? m[1].trim() : "meta";
+      const title = m[2].trim();
+      const body = m[3].trim();
+      upsertNote(area, title, body);
+      text = text.replace(re, "").trim();
+    }
+    return text;
+  }
+
+  function upsertNote(area, title, body){
+    let note = NOTES.find(function(n){ return n.title.toLowerCase() === title.toLowerCase(); });
+    if(note){
+      note.area = area;
+      note.body = body;
+    } else {
+      note = { id: "n_" + Date.now(), area: area, title: title, body: body };
+      NOTES.push(note);
+    }
+    saveNotes();
+    renderGraph();
+    flashNode(note.id);
+  }
+
+  async function sendToClaude(userText){
+    if(!userText) return;
+    showUserLine(userText);
+
+    if(!apiKey){
+      const msg = "Não encontrei sua chave da API. Cole ela no campo do topo, por favor.";
+      setStatus(msg);
+      speak(msg);
+      return;
+    }
+
+    busy = true;
+    setOrbState("thinking");
+    setStatus("Pensando...");
+    sessionMessages.push({ role: "user", content: userText });
+
+    try{
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "x-api-key": apiKey,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true",
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          model: CONFIG.model,
+          max_tokens: 400,
+          system: buildSystemPrompt(),
+          messages: sessionMessages
+        })
+      });
+
+      if(!res.ok){
+        const msg = "Deu erro na chamada da API. Confere se a chave está certa.";
+        setStatus(msg);
+        speak(msg);
+        busy = false;
+        setOrbState("idle");
+        resumeListening();
+        return;
+      }
+
+      const data = await res.json();
+      let text = (data.content && data.content[0] && data.content[0].text) ? data.content[0].text : "";
+      if(!text){
+        const msg = "Não recebi resposta. Tenta de novo.";
+        setStatus(msg);
+        speak(msg);
+        busy = false;
+        setOrbState("idle");
+        resumeListening();
+        return;
+      }
+
+      sessionMessages.push({ role: "assistant", content: text });
+      text = processSaveTags(text);
+      showAssistantLine(text);
+      setOrbState("speaking");
+      setStatus("Falando...");
+      speak(text, function(){
+        busy = false;
+        setOrbState("idle");
+        setStatus("Ouvindo...");
+        resumeListening();
+      });
+    }catch(err){
+      const msg = "Não consegui conectar. Verifica sua internet.";
+      setStatus(msg);
+      speak(msg);
+      busy = false;
+      setOrbState("idle");
+      resumeListening();
+    }
+  }
+
+  /* ============ INIT ============ */
+  function initApp(){
+    NOTES = loadNotes();
+    RELATIONS = loadRelations();
+    populateAreaSelect();
+    renderGraph();
+    requestAnimationFrame(animatePulses);
+    setupRecognition();
+
+    busy = true;
+    setOrbState("speaking");
+    setStatus("Inicializando...");
+    const greet = "Sistemas online. Estou ouvindo, " + CONFIG.address + ".";
+    showAssistantLine(greet);
+    speak(greet, function(){
+      busy = false;
+      setOrbState("idle");
+      setStatus("Ouvindo...");
+      startRecognitionSafe();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    document.getElementById("boot-name").textContent = CONFIG.name.toUpperCase();
+    document.getElementById("activate-name").textContent = CONFIG.name.toUpperCase();
+    document.getElementById("app-header-name").textContent = CONFIG.name.toUpperCase();
+    document.getElementById("api-key-input").value = apiKey;
+
+    if("speechSynthesis" in window){
+      loadVoices();
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    setTimeout(function(){
+      document.getElementById("boot-screen").classList.add("fade-out");
+      setTimeout(function(){
+        document.getElementById("boot-screen").classList.add("hidden");
+        document.getElementById("activation-screen").classList.remove("hidden");
+      }, 500);
+    }, 2200);
+
+    document.getElementById("btn-activate").addEventListener("click", function(){
+      document.getElementById("activation-screen").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+      initApp();
+    });
+
+    document.getElementById("api-key-input").addEventListener("change", function(e){
+      apiKey = e.target.value.trim();
+      localStorage.setItem("anthropic_key", apiKey);
+    });
+
+    document.getElementById("orb").addEventListener("click", function(){
+      if(micDenied){
+        setStatus("Permissão de microfone negada. Libere o microfone nas configurações do navegador.");
+        return;
+      }
+      activated = true;
+      setStatus("Ouvindo comando...");
+      if(!listening) startRecognitionSafe();
+    });
+
+    document.getElementById("btn-mic").addEventListener("click", function(){
+      if(micDenied){
+        setStatus("Permissão de microfone negada. Libere o microfone nas configurações do navegador.");
+        return;
+      }
+      activated = true;
+      setStatus("Ouvindo comando...");
+      if(!listening) startRecognitionSafe();
+    });
+
+    document.getElementById("btn-stop").addEventListener("click", function(){
+      try{ speechSynthesis.cancel(); }catch(e){}
+      busy = false;
+      setOrbState("idle");
+      setStatus("Ouvindo...");
+      resumeListening();
+    });
+
+    document.getElementById("text-input").addEventListener("keydown", function(e){
+      if(e.key === "Enter"){
+        const val = e.target.value.trim();
+        if(val){
+          e.target.value = "";
+          sendToClaude(val);
+        }
+      }
+    });
+
+    document.getElementById("btn-add-note").addEventListener("click", function(){ openEditor(null); });
+    document.getElementById("btn-reload").addEventListener("click", function(){ renderGraph(); });
+
+    document.getElementById("editor-cancel").addEventListener("click", closeEditor);
+    document.getElementById("editor-save").addEventListener("click", function(){
+      const title = document.getElementById("editor-title").value.trim();
+      const area = document.getElementById("editor-area").value;
+      const body = document.getElementById("editor-body").value.trim();
+      if(!title || !body){ closeEditor(); return; }
+      if(editingId){
+        const note = NOTES.find(function(n){ return n.id === editingId; });
+        if(note){ note.title = title; note.area = area; note.body = body; }
+      } else {
+        NOTES.push({ id: "n_" + Date.now(), title: title, area: area, body: body });
+      }
+      saveNotes();
+      renderGraph();
+      closeEditor();
+    });
+    document.getElementById("editor-delete").addEventListener("click", function(){
+      if(editingId){
+        NOTES = NOTES.filter(function(n){ return n.id !== editingId; });
+        RELATIONS = RELATIONS.filter(function(pair){ return pair[0] !== editingId && pair[1] !== editingId; });
+        saveNotes();
+        saveRelations();
+        renderGraph();
+      }
+      closeEditor();
+    });
+  });
+})();
+</script>
+</body>
+</html>
