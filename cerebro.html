@@ -401,6 +401,14 @@
     </div>
 
     <section class="settings-section" style="border-top:none; padding-top:0;">
+      <h4>📡 Antena</h4>
+      <p class="settings-hint">Endereço onde a antena (<code>server.js</code>) está rodando. Deixe o padrão se o Cérebro e a antena estão no mesmo computador. Se estiver acessando de outro aparelho (ex: celular na mesma Wi-Fi), cole aqui o endereço que apareceu no terminal ao rodar a antena, tipo <code>http://192.168.0.10:4242</code>.</p>
+      <div class="settings-row">
+        <input type="text" id="antenna-url-input" placeholder="http://127.0.0.1:4242" style="flex:1;">
+      </div>
+    </section>
+
+    <section class="settings-section">
       <h4>📅 Agenda</h4>
       <p class="settings-hint">Google Agenda no computador → ⚙ Configurações → clique na agenda à esquerda → "Integrar agenda" → copie o "Endereço secreto em formato iCal".</p>
       <p class="settings-warning">Este link dá acesso de leitura à sua agenda. Fica salvo só no seu navegador e nunca é enviado para a IA.</p>
@@ -541,7 +549,14 @@
   function saveEconomyMode(v){ localStorage.setItem("jarvis_economy_mode", v ? "true" : "false"); }
 
   /* ============ MÓDULOS: STATE ============ */
-  const ANTENNA_BASE = "http://127.0.0.1:4242";
+  function loadAntennaBase(){
+    const v = localStorage.getItem("jarvis_antenna_url");
+    return (v && v.trim()) ? v.trim().replace(/\/$/, "") : "http://127.0.0.1:4242";
+  }
+  function saveAntennaBase(v){
+    localStorage.setItem("jarvis_antenna_url", (v || "").trim().replace(/\/$/, ""));
+  }
+  let ANTENNA_BASE = loadAntennaBase();
   const WEEKDAYS_PT = ["DOMINGO","SEGUNDA","TERÇA","QUARTA","QUINTA","SEXTA","SÁBADO"];
   const NEWS_REFRESH_MS = 30 * 60 * 1000;
 
@@ -1907,6 +1922,7 @@
   }
 
   function openSettings(){
+    document.getElementById("antenna-url-input").value = ANTENNA_BASE;
     pendingCalendars = loadCalendars().map(function(c){ return Object.assign({}, c); });
     pendingEmails = loadEmailAccounts().map(function(a){ return Object.assign({}, a); });
     pendingTopics = loadNewsTopics().slice();
@@ -2077,6 +2093,9 @@
     });
 
     document.getElementById("settings-save").addEventListener("click", function(){
+      const antennaInput = document.getElementById("antenna-url-input").value.trim();
+      saveAntennaBase(antennaInput);
+      ANTENNA_BASE = loadAntennaBase();
       saveCalendars(pendingCalendars);
       saveEmailAccounts(pendingEmails);
       saveNewsTopics(pendingTopics);

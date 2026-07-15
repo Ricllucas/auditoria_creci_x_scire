@@ -1,7 +1,9 @@
 /*
  * ANTENA DO CÉREBRO
  * Node puro (http, https, tls) — zero npm install.
- * Roda só em 127.0.0.1:4242. Faz duas coisas:
+ * Escuta na porta 4242 em todas as interfaces (localhost + rede local), pra dar pra
+ * acessar tanto do navegador desta máquina quanto de outro aparelho (ex: celular) na
+ * mesma Wi-Fi. Faz duas coisas:
  *   GET  /proxy?url=...  -> libera CORS pra buscar agenda (iCal) e notícias (Google News RSS)
  *   POST /emails         -> conecta via IMAP (TLS) e devolve e-mails recentes, só leitura
  */
@@ -9,6 +11,7 @@
 import http from "node:http";
 import https from "node:https";
 import tls from "node:tls";
+import os from "node:os";
 
 const PORT = 4242;
 const ALLOWED_PROXY_HOSTS = ["calendar.google.com", "news.google.com"];
@@ -451,6 +454,23 @@ server.on("error", function(err){
   }
 });
 
-server.listen(PORT, "127.0.0.1", function(){
+function getLanIps(){
+  const ifaces = os.networkInterfaces();
+  const ips = [];
+  Object.keys(ifaces).forEach(function(name){
+    (ifaces[name] || []).forEach(function(iface){
+      if(iface.family === "IPv4" && !iface.internal) ips.push(iface.address);
+    });
+  });
+  return ips;
+}
+
+server.listen(PORT, "0.0.0.0", function(){
   console.log("⚡ ANTENA DO JARVIS ONLINE — porta " + PORT + ". Pode abrir o cerebro.html.");
+  const ips = getLanIps();
+  if(ips.length){
+    console.log("📡 Também acessível pela rede local (pra usar de outro aparelho, ex: celular):");
+    ips.forEach(function(ip){ console.log("   http://" + ip + ":" + PORT); });
+    console.log('⚠️  Qualquer aparelho na mesma Wi-Fi consegue acessar a antena enquanto ela estiver rodando. Cole um desses endereços no campo "Endereço da antena" (⚙) do outro aparelho.');
+  }
 });
