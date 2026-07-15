@@ -192,6 +192,120 @@
     #orb{ width:150px; height:150px; }
     .brain-right{ width:100%; justify-content:space-between; }
   }
+
+  /* ===== MODULE TABS ===== */
+  #modules-panel{ width:100%; max-width: 980px; margin-bottom: 1.6rem; }
+  .module-tabs{ display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom: 0.8rem; }
+  .tab-btn{
+    position:relative; font-family:inherit; font-size:0.75rem; letter-spacing:0.06em;
+    background: var(--panel); border:1px solid var(--border); color: var(--muted);
+    padding:0.55rem 0.9rem; border-radius:999px; cursor:pointer; transition: all 0.15s ease;
+  }
+  .tab-btn:hover{ color: var(--text); background: var(--panel2); }
+  .tab-btn.active{ color:#05070d; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; font-weight:700; }
+  .tab-badge{
+    display:inline-flex; align-items:center; justify-content:center; min-width:16px; height:16px; padding:0 4px;
+    background:#ff5547; color:#fff; border-radius:999px; font-size:0.62rem; margin-left:0.35rem; font-weight:700;
+  }
+  .tab-badge.hidden{ display:none; }
+
+  .module-content{
+    background: var(--panel); border:1px solid var(--border); border-radius:14px; padding:1rem;
+    min-height:120px;
+  }
+  .module-panel.hidden{ display:none; }
+  .module-panel.fade-in{ animation: panelFadeIn 0.35s ease; }
+  @keyframes panelFadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .panel-loading, .panel-empty, .panel-empty-mini{ color: var(--muted); font-size:0.82rem; text-align:center; padding:1.2rem 0.5rem; }
+  .panel-empty-title{ color: var(--text); font-weight:700; margin-bottom:0.3rem; }
+  .panel-empty-hint{ color: var(--muted); font-size:0.75rem; }
+  .panel-empty-hint code{ background: var(--panel2); padding:0.1rem 0.4rem; border-radius:4px; color: var(--accent); }
+  .panel-warning{ color:#fbbf24; font-size:0.72rem; background: rgba(251,191,36,0.08); border:1px solid rgba(251,191,36,0.25); border-radius:8px; padding:0.5rem 0.7rem; margin-bottom:0.7rem; }
+
+  /* Agenda */
+  .agenda-next{ border:1px solid; border-radius:12px; padding:0.9rem 1rem; margin-bottom:1rem; background: var(--panel2); }
+  .agenda-next-label{ color: var(--accent); font-size:0.65rem; letter-spacing:0.15em; margin-bottom:0.3rem; }
+  .agenda-next-title{ font-size:1.05rem; font-weight:700; }
+  .agenda-next-meta{ color: var(--muted); font-size:0.75rem; margin-top:0.2rem; }
+  .agenda-next-countdown{ margin-top:0.4rem; font-size:0.85rem; color: var(--accent); font-weight:700; }
+  .agenda-day-group{ margin-bottom:0.9rem; }
+  .agenda-day-label{ color: var(--muted); font-size:0.68rem; letter-spacing:0.15em; margin-bottom:0.4rem; }
+  .agenda-event{ display:flex; align-items:center; gap:0.6rem; border-left:3px solid; padding:0.4rem 0.7rem; margin-bottom:0.35rem; background: var(--panel2); border-radius:0 8px 8px 0; font-size:0.82rem; flex-wrap:wrap; }
+  .agenda-event-time{ color: var(--accent); font-weight:700; min-width:52px; }
+  .agenda-event-title{ flex:1; }
+  .agenda-event-loc{ color: var(--muted); font-size:0.72rem; }
+
+  /* E-mails */
+  .email-section{ margin-bottom:1rem; }
+  .email-section-title{ font-size:0.72rem; letter-spacing:0.1em; color: var(--muted); margin-bottom:0.4rem; cursor:default; }
+  .email-acao .email-section-title{ color: var(--accent); font-weight:700; }
+  .email-item{ display:flex; gap:0.6rem; padding:0.5rem 0.6rem; margin-bottom:0.3rem; background: var(--panel2); border-radius:8px; cursor:pointer; }
+  .email-dot{ width:8px; height:8px; border-radius:50%; margin-top:0.35rem; flex-shrink:0; }
+  .email-body{ flex:1; min-width:0; }
+  .email-top{ display:flex; justify-content:space-between; gap:0.5rem; font-size:0.72rem; color: var(--muted); }
+  .email-from{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .email-summary{ font-size:0.82rem; margin-top:0.15rem; }
+  .email-full{ display:none; font-size:0.75rem; color: var(--muted); margin-top:0.4rem; border-top:1px solid var(--border); padding-top:0.4rem; }
+  .email-item.expanded .email-full{ display:block; }
+  .email-ruido summary{ list-style:none; }
+  .email-ruido summary::-webkit-details-marker{ display:none; }
+
+  /* Notícias */
+  .news-topic{ margin-bottom:1rem; }
+  .news-topic-title{ font-size:0.72rem; letter-spacing:0.1em; color: var(--accent); margin-bottom:0.4rem; }
+  .news-item{ display:flex; flex-direction:column; gap:0.15rem; padding:0.5rem 0.6rem; margin-bottom:0.3rem; background: var(--panel2); border-radius:8px; text-decoration:none; color: var(--text); }
+  .news-item:hover{ background: #10192c; }
+  .news-item-title{ font-size:0.83rem; }
+  .news-item-meta{ font-size:0.68rem; color: var(--muted); }
+
+  /* Digest */
+  .digest-card{ text-align:center; padding:1rem; }
+  .digest-date{ color: var(--accent); font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.6rem; }
+  .digest-text{ font-size:0.95rem; line-height:1.6; max-width:600px; margin:0 auto; }
+  .digest-generate-btn, .digest-replay{
+    margin-top:1rem; font-family:inherit; font-size:0.8rem; padding:0.6rem 1.4rem; border-radius:999px; border:none; cursor:pointer;
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); color:#05070d; font-weight:700;
+  }
+
+  /* ===== SETTINGS MODAL ===== */
+  #settings-overlay{
+    position:fixed; inset:0; background: rgba(2,4,10,0.75); backdrop-filter: blur(3px);
+    display:flex; align-items:center; justify-content:center; z-index:210; padding:1rem;
+  }
+  #settings-modal{
+    width:min(640px, 100%); max-height:88vh; overflow-y:auto; background: var(--panel);
+    border:1px solid var(--border); border-radius:14px; padding:1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;
+  }
+  .settings-header{ display:flex; align-items:center; justify-content:space-between; }
+  .settings-header h3{ margin:0; color: var(--accent); font-size:1rem; }
+  .settings-section{ border-top:1px solid var(--border); padding-top:0.8rem; }
+  .settings-section h4{ margin:0 0 0.4rem; font-size:0.85rem; color: var(--text); }
+  .settings-hint{ color: var(--muted); font-size:0.72rem; margin:0.2rem 0; }
+  .settings-warning{ color:#fbbf24; font-size:0.7rem; margin:0.3rem 0 0.6rem; }
+  .settings-row{ display:flex; gap:0.4rem; align-items:center; margin-bottom:0.4rem; flex-wrap:wrap; }
+  .settings-row input[type="text"], .settings-row input[type="email"], .settings-row input[type="password"]{
+    background: var(--panel2); border:1px solid var(--border); color: var(--text); padding:0.4rem 0.6rem;
+    border-radius:6px; font-family:inherit; font-size:0.78rem; flex:1; min-width:120px;
+  }
+  .settings-row input[type="color"]{ width:32px; height:32px; border:none; border-radius:6px; background:none; padding:0; flex-shrink:0; }
+  .row-remove{ background:none; border:1px solid var(--border); color:#ff5547; border-radius:6px; width:28px; height:28px; cursor:pointer; flex-shrink:0; }
+  .settings-add-btn{
+    background: var(--panel2); border:1px dashed var(--border); color: var(--accent); padding:0.4rem 0.8rem;
+    border-radius:8px; cursor:pointer; font-family:inherit; font-size:0.75rem;
+  }
+  .topics-list, #topics-list{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem; }
+  .topic-chip{ background: var(--panel2); border:1px solid var(--border); border-radius:999px; padding:0.3rem 0.6rem; font-size:0.75rem; display:flex; align-items:center; gap:0.3rem; }
+  .topic-remove{ background:none; border:none; color:#ff5547; cursor:pointer; font-size:0.75rem; }
+  .topics-add-row{ display:flex; gap:0.4rem; }
+  .topics-add-row input{ flex:1; background: var(--panel2); border:1px solid var(--border); color: var(--text); padding:0.4rem 0.6rem; border-radius:6px; font-family:inherit; font-size:0.78rem; }
+  .motor-options{ display:flex; flex-direction:column; gap:0.4rem; font-size:0.8rem; margin-bottom:0.6rem; }
+  .economy-toggle{ font-size:0.8rem; display:flex; align-items:center; gap:0.4rem; }
+  .settings-footer{ border-top:1px solid var(--border); padding-top:0.8rem; text-align:right; }
+  #settings-save{
+    font-family:inherit; font-size:0.85rem; padding:0.6rem 1.4rem; border-radius:999px; border:none; cursor:pointer;
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); color:#05070d; font-weight:700;
+  }
 </style>
 </head>
 <body>
@@ -213,6 +327,7 @@
   <div class="topbar">
     <span class="topbar-label">ANTHROPIC API KEY</span>
     <input id="api-key-input" type="password" placeholder="cole sua chave aqui (sk-ant-...)">
+    <button class="icon-btn" id="btn-settings" title="Configurações">⚙</button>
   </div>
 
   <div class="app-name" id="app-header-name">CÉREBRO</div>
@@ -227,6 +342,21 @@
     <button class="round-btn" id="btn-mic" title="Falar">🎙️</button>
     <input id="text-input" type="text" placeholder="ou digite e tecle Enter">
     <button class="round-btn" id="btn-stop" title="Interromper fala">⏹</button>
+  </div>
+
+  <div id="modules-panel">
+    <div class="module-tabs">
+      <button class="tab-btn active" data-tab="agenda">📅 AGENDA</button>
+      <button class="tab-btn" data-tab="emails">✉️ E-MAILS<span class="tab-badge hidden" id="email-badge">0</span></button>
+      <button class="tab-btn" data-tab="news">📰 NOTÍCIAS</button>
+      <button class="tab-btn" data-tab="digest">🌅 DIGEST</button>
+    </div>
+    <div class="module-content">
+      <div class="module-panel fade-in" id="panel-agenda"></div>
+      <div class="module-panel hidden" id="panel-emails"></div>
+      <div class="module-panel hidden" id="panel-news"></div>
+      <div class="module-panel hidden" id="panel-digest"></div>
+    </div>
   </div>
 
   <div id="brain-panel">
@@ -259,6 +389,54 @@
       <button id="editor-cancel">Cancelar</button>
       <button id="editor-delete">Excluir</button>
       <button id="editor-save">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div id="settings-overlay" class="hidden">
+  <div id="settings-modal">
+    <div class="settings-header">
+      <h3>⚙ Configurações</h3>
+      <button class="icon-btn" id="settings-close">✕</button>
+    </div>
+
+    <section class="settings-section" style="border-top:none; padding-top:0;">
+      <h4>📅 Agenda</h4>
+      <p class="settings-hint">Google Agenda no computador → ⚙ Configurações → clique na agenda à esquerda → "Integrar agenda" → copie o "Endereço secreto em formato iCal".</p>
+      <p class="settings-warning">Este link dá acesso de leitura à sua agenda. Fica salvo só no seu navegador e nunca é enviado para a IA.</p>
+      <div id="calendars-list"></div>
+      <button class="settings-add-btn" type="button" id="btn-add-calendar">+ adicionar agenda</button>
+    </section>
+
+    <section class="settings-section">
+      <h4>✉️ E-mails</h4>
+      <p class="settings-hint">1) Ative a verificação em 2 etapas em myaccount.google.com/security. 2) Depois vá em myaccount.google.com/apppasswords, crie um app "Jarvis" e copie a senha de 16 letras.</p>
+      <p class="settings-warning">Sua senha de app fica salva só no seu navegador e viaja apenas até a antena local e o seu provedor. Para a triagem, remetente, assunto e um trecho do e-mail são enviados à API da Anthropic. O Cérebro só LÊ: nunca envia, responde, apaga ou marca nada.</p>
+      <div id="emails-list"></div>
+      <button class="settings-add-btn" type="button" id="btn-add-email">+ adicionar conta</button>
+    </section>
+
+    <section class="settings-section">
+      <h4>📰 Notícias</h4>
+      <div id="topics-list"></div>
+      <div class="topics-add-row">
+        <input id="new-topic-input" type="text" placeholder="novo assunto">
+        <button class="icon-btn" type="button" id="btn-add-topic">+</button>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h4>⚡ Motor &amp; Economia</h4>
+      <div class="motor-options">
+        <label><input type="radio" name="model-tier" value="economico"> ECONÔMICO · claude-haiku-4-5</label>
+        <label><input type="radio" name="model-tier" value="equilibrado"> EQUILIBRADO · claude-sonnet-5</label>
+        <label><input type="radio" name="model-tier" value="maximo"> MÁXIMO · claude-opus-4-8</label>
+      </div>
+      <label class="economy-toggle"><input type="checkbox" id="economy-toggle"> Modo economia ativado</label>
+    </section>
+
+    <div class="settings-footer">
+      <button id="settings-save" type="button">Salvar e recarregar</button>
     </div>
   </div>
 </div>
@@ -354,6 +532,35 @@
   let micDenied = false;
   let voices = [];
   let editingId = null;
+
+  /* ============ MOTOR & ECONOMIA ============ */
+  const MODEL_OPTIONS = { economico: "claude-haiku-4-5", equilibrado: "claude-sonnet-5", maximo: "claude-opus-4-8" };
+  function loadModelTier(){ return localStorage.getItem("jarvis_model_tier") || "equilibrado"; }
+  function saveModelTier(tier){ localStorage.setItem("jarvis_model_tier", tier); CONFIG.model = MODEL_OPTIONS[tier] || CONFIG.model; }
+  function loadEconomyMode(){ const v = localStorage.getItem("jarvis_economy_mode"); return v === null ? true : v === "true"; }
+  function saveEconomyMode(v){ localStorage.setItem("jarvis_economy_mode", v ? "true" : "false"); }
+
+  /* ============ MÓDULOS: STATE ============ */
+  const ANTENNA_BASE = "http://127.0.0.1:4242";
+  const WEEKDAYS_PT = ["DOMINGO","SEGUNDA","TERÇA","QUARTA","QUINTA","SEXTA","SÁBADO"];
+  const NEWS_REFRESH_MS = 30 * 60 * 1000;
+
+  const DEFAULT_CALENDARS = [
+    { id:"cal_pessoal", nome:"Pessoal", cor:"#10b981", ics:"" },
+    { id:"cal_trabalho", nome:"Trabalho", cor:"#3b82f6", ics:"" }
+  ];
+  const DEFAULT_EMAILS = [
+    { id:"em_pessoal", nome:"Pessoal", cor:"#10b981", email:"", senhaApp:"", host:"imap.gmail.com" },
+    { id:"em_trabalho", nome:"Trabalho", cor:"#3b82f6", email:"", senhaApp:"", host:"imap.gmail.com" }
+  ];
+  const DEFAULT_NEWS_TOPICS = ["tecnologia", "economia"];
+
+  let lastAgendaData = null;
+  let lastEmailData = { acao:[], info:[], ruido:[] };
+  let agendaCountdownTimer = null;
+  let pendingCalendars = [];
+  let pendingEmails = [];
+  let pendingTopics = [];
 
   /* ============ STORAGE ============ */
   function loadNotes(){
@@ -690,7 +897,7 @@
     return out;
   }
 
-  function buildSystemPrompt(){
+  function buildSystemPromptBase(){
     const personaLine = "Você é " + CONFIG.name + ", um assistente de voz pessoal com personalidade " + CONFIG.persona + ". Você trata o usuário por \"" + CONFIG.address + "\" e fala sempre em português do Brasil.";
     const styleLine = "Suas respostas são sempre curtas (2 a 4 frases), pensadas para serem faladas em voz alta: sem emojis, sem markdown, sem listas, texto corrido e natural.";
     const brainIntro = "Este é o SECOND BRAIN de " + CONFIG.address + " — tudo que você sabe sobre a vida dele. Use isso para personalizar TODA resposta, como se realmente o conhecesse:";
@@ -726,7 +933,7 @@
     flashNode(note.id);
   }
 
-  async function sendToClaude(userText){
+  async function sendToClaudeAPI(userText){
     if(!userText) return;
     showUserLine(userText);
 
@@ -802,6 +1009,917 @@
     }
   }
 
+  /* ============ HELPERS COMPARTILHADOS ============ */
+  function escapeHtml(s){
+    return String(s == null ? "" : s).replace(/[<>&"]/g, function(c){
+      return { "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;" }[c];
+    });
+  }
+  function sameDay(a, b){
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+  function relativeTime(dateStr){
+    const d = new Date(dateStr);
+    if(isNaN(d.getTime())) return "";
+    const diffMin = Math.round((Date.now() - d.getTime()) / 60000);
+    if(diffMin < 1) return "agora";
+    if(diffMin < 60) return "há " + diffMin + " min";
+    const diffH = Math.round(diffMin / 60);
+    if(diffH < 24) return "há " + diffH + "h";
+    const diffD = Math.round(diffH / 24);
+    return "há " + diffD + "d";
+  }
+  function switchTab(name){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab-btn"), function(b){
+      b.classList.toggle("active", b.getAttribute("data-tab") === name);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".module-panel"), function(p){
+      p.classList.toggle("hidden", p.id !== "panel-" + name);
+    });
+    const el = document.getElementById("panel-" + name);
+    if(el){
+      el.classList.remove("fade-in");
+      void el.offsetWidth;
+      el.classList.add("fade-in");
+    }
+    if(name === "digest") initDigestPanelIdle();
+  }
+  function emptyStateHtml(title, hint){
+    return '<div class="panel-empty"><div class="panel-empty-title">' + escapeHtml(title) + '</div><div class="panel-empty-hint">' + hint + "</div></div>";
+  }
+  function antennaOfflineHtml(){
+    return emptyStateHtml("ANTENA OFFLINE", "Rode <code>node server.js</code> num terminal na pasta do Cérebro e clique em ↻.");
+  }
+
+  function fetchTimeout(url, options, ms){
+    const ctrl = new AbortController();
+    const t = setTimeout(function(){ ctrl.abort(); }, ms || 12000);
+    return fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal })).finally(function(){ clearTimeout(t); });
+  }
+
+  function speakLocal(text){
+    return new Promise(function(resolve){
+      busy = true;
+      setOrbState("speaking");
+      setStatus("Falando...");
+      showAssistantLine(text);
+      speak(text, function(){
+        busy = false;
+        setOrbState("idle");
+        setStatus("Ouvindo...");
+        resumeListening();
+        resolve();
+      });
+    });
+  }
+
+  /* ============ MÓDULO AGENDA ============ */
+  function loadCalendars(){
+    try{ const p = JSON.parse(localStorage.getItem("jarvis_calendars")); if(Array.isArray(p)) return p; }catch(e){}
+    return DEFAULT_CALENDARS.map(function(c){ return Object.assign({}, c); });
+  }
+  function saveCalendars(list){ localStorage.setItem("jarvis_calendars", JSON.stringify(list)); }
+
+  function unfoldICS(text){
+    return text.replace(/\r\n/g, "\n").replace(/\n[ \t]/g, "");
+  }
+  function unescapeICSText(s){
+    return (s||"").replace(/\\n/g, "\n").replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\\\/g, "\\");
+  }
+  function parseICS(text){
+    const lines = unfoldICS(text).split("\n").map(function(l){ return l.replace(/\r$/, ""); }).filter(function(l){ return l.length; });
+    const events = [];
+    let cur = null;
+    lines.forEach(function(line){
+      if(line === "BEGIN:VEVENT"){ cur = {}; return; }
+      if(line === "END:VEVENT"){ if(cur) events.push(cur); cur = null; return; }
+      if(!cur) return;
+      const idx = line.indexOf(":");
+      if(idx === -1) return;
+      const left = line.slice(0, idx);
+      const value = line.slice(idx+1);
+      const segs = left.split(";");
+      const key = segs[0];
+      const params = {};
+      segs.slice(1).forEach(function(p){ const kv = p.split("="); if(kv[0]) params[kv[0]] = kv[1]; });
+      if(key === "SUMMARY") cur.summary = unescapeICSText(value);
+      else if(key === "LOCATION") cur.location = unescapeICSText(value);
+      else if(key === "DTSTART") cur.dtstart = { value: value, params: params };
+      else if(key === "DTEND") cur.dtend = { value: value, params: params };
+      else if(key === "RRULE") cur.rrule = value;
+      else if(key === "EXDATE") cur.exdate = (cur.exdate || []).concat(value.split(",").map(function(v){ return parseICSDate({value:v, params:params}).date; }));
+      else if(key === "UID") cur.uid = value;
+    });
+    return events;
+  }
+  function parseICSDate(dt){
+    const v = dt.value;
+    if((dt.params && dt.params.VALUE === "DATE") || /^\d{8}$/.test(v)){
+      const y=+v.slice(0,4), mo=+v.slice(4,6)-1, d=+v.slice(6,8);
+      return { date: new Date(y,mo,d), allDay:true };
+    }
+    if(v.charAt(v.length-1) === "Z"){
+      const y=+v.slice(0,4), mo=+v.slice(4,6)-1, d=+v.slice(6,8), h=+v.slice(9,11), mi=+v.slice(11,13), s=+(v.slice(13,15)||0);
+      return { date: new Date(Date.UTC(y,mo,d,h,mi,s)), allDay:false };
+    }
+    const y=+v.slice(0,4), mo=+v.slice(4,6)-1, d=+v.slice(6,8), h=+(v.slice(9,11)||0), mi=+(v.slice(11,13)||0), s=+(v.slice(13,15)||0);
+    return { date: new Date(y,mo,d,h,mi,s), allDay:false };
+  }
+  function addDays(d,n){ const r=new Date(d); r.setDate(r.getDate()+n); return r; }
+  function addMonths(d,n){ const r=new Date(d); r.setMonth(r.getMonth()+n); return r; }
+  function addYears(d,n){ const r=new Date(d); r.setFullYear(r.getFullYear()+n); return r; }
+
+  function expandRecurrence(event, windowStart, windowEnd){
+    const startInfo = parseICSDate(event.dtstart);
+    const endInfo = event.dtend ? parseICSDate(event.dtend) : null;
+    const durationMs = endInfo ? (endInfo.date - startInfo.date) : (startInfo.allDay ? 86400000 : 3600000);
+    let occurrences = [];
+    if(!event.rrule){
+      occurrences.push(startInfo.date);
+    } else {
+      const rule = {};
+      event.rrule.split(";").forEach(function(p){ const kv = p.split("="); rule[kv[0]] = kv[1]; });
+      const freq = rule.FREQ;
+      const interval = parseInt(rule.INTERVAL || "1", 10);
+      const count = rule.COUNT ? parseInt(rule.COUNT, 10) : null;
+      const until = rule.UNTIL ? parseICSDate({ value: rule.UNTIL, params:{} }).date : null;
+      const byday = rule.BYDAY ? rule.BYDAY.split(",") : null;
+      const dayMap = { SU:0, MO:1, TU:2, WE:3, TH:4, FR:5, SA:6 };
+      let cursor = new Date(startInfo.date);
+      let n = 0, safety = 0;
+      while(cursor <= windowEnd && safety < 3000){
+        safety++;
+        if(count !== null && n >= count) break;
+        if(until && cursor > until) break;
+        let matches = true;
+        if(freq === "WEEKLY" && byday) matches = byday.some(function(bd){ return dayMap[bd] === cursor.getDay(); });
+        if(matches && cursor >= windowStart) occurrences.push(new Date(cursor));
+        if(matches) n++;
+        if(freq === "DAILY") cursor = addDays(cursor, interval);
+        else if(freq === "WEEKLY") cursor = byday ? addDays(cursor, 1) : addDays(cursor, 7*interval);
+        else if(freq === "MONTHLY") cursor = addMonths(cursor, interval);
+        else if(freq === "YEARLY") cursor = addYears(cursor, interval);
+        else break;
+      }
+    }
+    const exSet = {};
+    (event.exdate || []).forEach(function(d){ exSet[d.getTime()] = true; });
+    return occurrences
+      .filter(function(d){ return !exSet[d.getTime()] && d >= windowStart && d <= windowEnd; })
+      .map(function(d){ return { start: d, end: new Date(d.getTime()+durationMs), allDay: startInfo.allDay, summary: event.summary, location: event.location }; });
+  }
+
+  async function fetchCalendarEvents(cal, windowStart, windowEnd){
+    const url = ANTENNA_BASE + "/proxy?url=" + encodeURIComponent(cal.ics);
+    const res = await fetchTimeout(url, {}, 15000);
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const text = await res.text();
+    const rawEvents = parseICS(text);
+    const all = [];
+    rawEvents.forEach(function(ev){
+      try{
+        if(!ev.dtstart) return;
+        const occ = expandRecurrence(ev, windowStart, windowEnd);
+        occ.forEach(function(o){ all.push(Object.assign({}, o, { calId: cal.id, calNome: cal.nome, calCor: cal.cor })); });
+      }catch(e){ /* evento quebrado não derruba o resto */ }
+    });
+    return all;
+  }
+
+  async function loadAllCalendarEvents(){
+    const calendars = loadCalendars().filter(function(c){ return c.ics && c.ics.trim(); });
+    const now = new Date();
+    const windowStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const windowEnd = addDays(windowStart, 8);
+    const events = [];
+    const errors = [];
+    for(const cal of calendars){
+      try{
+        const evs = await fetchCalendarEvents(cal, windowStart, windowEnd);
+        events.push.apply(events, evs);
+      }catch(e){
+        errors.push({ cal: cal.nome, msg: e.message });
+      }
+    }
+    events.sort(function(a,b){ return a.start - b.start; });
+    const data = { events: events, errors: errors, hasCalendars: calendars.length > 0 };
+    lastAgendaData = data;
+    return data;
+  }
+
+  function formatDayLabel(date, todayDate){
+    const d0 = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate());
+    const d1 = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const diffDays = Math.round((d1-d0)/86400000);
+    if(diffDays === 0) return "HOJE";
+    if(diffDays === 1) return "AMANHÃ";
+    const wd = WEEKDAYS_PT[date.getDay()];
+    const dd = String(date.getDate()).padStart(2,"0");
+    const mm = String(date.getMonth()+1).padStart(2,"0");
+    return wd + " · " + dd + "/" + mm;
+  }
+  function formatEventTime(ev){
+    if(ev.allDay) return "DIA TODO";
+    const hh = String(ev.start.getHours()).padStart(2,"0");
+    const mi = String(ev.start.getMinutes()).padStart(2,"0");
+    return hh + ":" + mi;
+  }
+
+  function buildAgendaHtml(data){
+    const now = new Date();
+    let html = "";
+    if(data.errors && data.errors.length){
+      html += '<div class="panel-warning">' + data.errors.map(function(e){ return "Erro na agenda \"" + escapeHtml(e.cal) + "\": link inválido ou inacessível."; }).join("<br>") + "</div>";
+    }
+    const future = data.events.filter(function(e){ return e.start >= now || (e.allDay && sameDay(e.start, now)); });
+    const next = future[0];
+    if(next){
+      html += '<div class="agenda-next" style="border-color:' + next.calCor + '">' +
+        '<div class="agenda-next-label">PRÓXIMO EVENTO</div>' +
+        '<div class="agenda-next-title">' + escapeHtml(next.summary || "(sem título)") + "</div>" +
+        '<div class="agenda-next-meta">' + formatEventTime(next) + " · " + escapeHtml(next.calNome) + "</div>" +
+        '<div class="agenda-next-countdown" id="agenda-countdown" data-target="' + next.start.getTime() + '"></div>' +
+      "</div>";
+    }
+    const groups = {}, order = [];
+    data.events.forEach(function(ev){
+      const label = formatDayLabel(ev.start, now);
+      if(!groups[label]){ groups[label] = []; order.push(label); }
+      groups[label].push(ev);
+    });
+    order.forEach(function(label){
+      html += '<div class="agenda-day-group"><div class="agenda-day-label">' + label + "</div>";
+      groups[label].forEach(function(ev){
+        html += '<div class="agenda-event" style="border-left-color:' + ev.calCor + '">' +
+          '<span class="agenda-event-time">' + formatEventTime(ev) + "</span>" +
+          '<span class="agenda-event-title">' + escapeHtml(ev.summary || "(sem título)") + "</span>" +
+          (ev.location ? '<span class="agenda-event-loc">📍 ' + escapeHtml(ev.location) + "</span>" : "") +
+        "</div>";
+      });
+      html += "</div>";
+    });
+    if(order.length === 0) html += emptyStateHtml("Nenhum evento nos próximos dias.", "Aproveite a folga. 🎉");
+    return html;
+  }
+
+  function startAgendaCountdown(){
+    if(agendaCountdownTimer) clearInterval(agendaCountdownTimer);
+    const el = document.getElementById("agenda-countdown");
+    if(!el) return;
+    function tick(){
+      const target = parseInt(el.getAttribute("data-target"), 10);
+      const diff = target - Date.now();
+      if(diff <= 0){ el.textContent = "agora"; return; }
+      const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000);
+      el.textContent = "em " + (h>0 ? h+"h " : "") + m + "min";
+    }
+    tick();
+    agendaCountdownTimer = setInterval(tick, 30000);
+  }
+
+  async function renderAgendaPanel(){
+    const el = document.getElementById("panel-agenda");
+    if(!el) return;
+    const calendars = loadCalendars().filter(function(c){ return c.ics && c.ics.trim(); });
+    if(calendars.length === 0){
+      el.innerHTML = emptyStateHtml("Nenhuma agenda configurada ainda.", "Clique em ⚙ e cole o endereço secreto iCal de cada agenda.");
+      return;
+    }
+    el.innerHTML = '<div class="panel-loading">Carregando agenda...</div>';
+    let data;
+    try{
+      data = await loadAllCalendarEvents();
+    }catch(e){
+      el.innerHTML = antennaOfflineHtml();
+      return;
+    }
+    el.innerHTML = buildAgendaHtml(data);
+    startAgendaCountdown();
+  }
+
+  async function speakTodayAgenda(){
+    let data;
+    try{ data = await loadAllCalendarEvents(); }
+    catch(e){ await speakLocal("Não consegui acessar sua agenda. Confere se a antena está ligada."); return; }
+    const now = new Date();
+    const hoje = data.events.filter(function(e){ return sameDay(e.start, now); });
+    if(hoje.length === 0){ await speakLocal("Sua agenda de hoje está livre."); return; }
+    const text = "Hoje você tem " + hoje.length + " compromisso" + (hoje.length>1?"s":"") + ": " + hoje.map(function(e){ return formatEventTime(e) + " " + e.summary; }).join(", ") + ".";
+    await speakLocal(text);
+  }
+  async function speakNextEvent(){
+    let data;
+    try{ data = await loadAllCalendarEvents(); }
+    catch(e){ await speakLocal("Não consegui acessar sua agenda agora."); return; }
+    const now = new Date();
+    const future = data.events.filter(function(e){ return e.start >= now; });
+    if(future.length === 0){ await speakLocal("Você não tem mais nada agendado por agora."); return; }
+    const next = future[0];
+    const diffMin = Math.round((next.start - now)/60000);
+    const h = Math.floor(diffMin/60), m = diffMin%60;
+    const faltam = (h>0 ? h+" hora"+(h>1?"s":"")+" e " : "") + m + " minuto" + (m!==1?"s":"");
+    await speakLocal("Seu próximo compromisso é " + next.summary + ", às " + formatEventTime(next) + ", em " + faltam + ".");
+  }
+  async function speakWeekAgenda(){
+    let data;
+    try{ data = await loadAllCalendarEvents(); }
+    catch(e){ await speakLocal("Não consegui acessar sua agenda agora."); return; }
+    if(data.events.length === 0){ await speakLocal("Você não tem nada marcado nos próximos dias."); return; }
+    const now = new Date();
+    const groups = {};
+    data.events.forEach(function(e){ const label = formatDayLabel(e.start, now); groups[label] = (groups[label]||0)+1; });
+    const partes = Object.keys(groups).map(function(l){ return groups[l] + " evento" + (groups[l]>1?"s":"") + " " + l.toLowerCase(); });
+    await speakLocal("Na sua semana: " + partes.join(", ") + ".");
+  }
+
+  /* ============ MÓDULO E-MAILS ============ */
+  function loadEmailAccounts(){
+    try{ const p = JSON.parse(localStorage.getItem("jarvis_emails")); if(Array.isArray(p)) return p; }catch(e){}
+    return DEFAULT_EMAILS.map(function(a){ return Object.assign({}, a); });
+  }
+  function saveEmailAccounts(list){ localStorage.setItem("jarvis_emails", JSON.stringify(list)); }
+  function loadEmailTriageCache(){ try{ return JSON.parse(localStorage.getItem("jarvis_email_triage")) || {}; }catch(e){ return {}; } }
+  function saveEmailTriageCache(c){ localStorage.setItem("jarvis_email_triage", JSON.stringify(c)); }
+
+  async function fetchAccountEmailsFromAntenna(account){
+    const res = await fetchTimeout(ANTENNA_BASE + "/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ host: account.host || "imap.gmail.com", usuario: account.email, senhaApp: account.senhaApp, quantidade: 20 })
+    }, 30000);
+    const data = await res.json();
+    if(!data.ok) throw new Error(data.erro || "Falha ao buscar e-mails");
+    return data.emails.map(function(e){ return Object.assign({}, e, { contaId: account.id, contaNome: account.nome, contaCor: account.cor }); });
+  }
+
+  function heuristicTriage(email){
+    const text = ((email.remetente||"")+" "+(email.assunto||"")+" "+(email.trecho||"")).toLowerCase();
+    const ruidoHints = ["noreply","no-reply","newsletter","unsubscribe","descadastr","promo","promoção","notificação automática"];
+    const acaoHints = ["?","prazo","fatura","reunião","por favor","preciso","confirmar","pendente","vencimento","ação necessária"];
+    if(ruidoHints.some(function(h){ return text.indexOf(h) !== -1; })) return { balde:"ruido", resumo: email.assunto };
+    if(acaoHints.some(function(h){ return text.indexOf(h) !== -1; })) return { balde:"acao", resumo: email.assunto };
+    return { balde:"info", resumo: email.assunto };
+  }
+
+  async function triageBatch(emails){
+    const cache = loadEmailTriageCache();
+    const eco = loadEconomyMode();
+    const novos = eco ? emails.filter(function(e){ return !cache[e.id]; }) : emails.slice();
+    if(novos.length === 0) return cache;
+
+    if(!apiKey){
+      novos.forEach(function(e){ cache[e.id] = Object.assign({ local:true }, heuristicTriage(e)); });
+      saveEmailTriageCache(cache);
+      return cache;
+    }
+
+    const lote = novos.map(function(e){ return { id: e.id, remetente: e.remetente, assunto: e.assunto, trecho: (e.trecho||"").slice(0,200) }; });
+    const prompt = 'Classifique cada e-mail abaixo em um balde: "acao" (pede resposta, tarefa, decisão ou tem prazo), "info" (vale saber mas não exige nada) ou "ruido" (promoção, newsletter, notificação automática). Responda APENAS com um JSON array, sem nenhum texto antes ou depois, no formato [{"id":"...","balde":"acao|info|ruido","resumo":"uma frase curta em português"}].\n\nE-mails:\n' + JSON.stringify(lote);
+
+    try{
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "x-api-key": apiKey,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true",
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({ model: CONFIG.model, max_tokens: 1024, messages: [{ role:"user", content: prompt }] })
+      });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const text = (data.content && data.content[0] && data.content[0].text) || "";
+      const jsonMatch = text.match(/\[[\s\S]*\]/);
+      const parsed = jsonMatch ? JSON.parse(jsonMatch[0]) : [];
+      parsed.forEach(function(item){ if(item && item.id) cache[item.id] = { balde:item.balde, resumo:item.resumo, local:false }; });
+      novos.forEach(function(e){ if(!cache[e.id]) cache[e.id] = Object.assign({ local:true }, heuristicTriage(e)); });
+    }catch(e){
+      novos.forEach(function(entry){ cache[entry.id] = Object.assign({ local:true }, heuristicTriage(entry)); });
+    }
+    saveEmailTriageCache(cache);
+    return cache;
+  }
+
+  function updateEmailBadge(n){
+    const badge = document.getElementById("email-badge");
+    if(!badge) return;
+    if(n > 0){ badge.textContent = n; badge.classList.remove("hidden"); }
+    else badge.classList.add("hidden");
+  }
+
+  function emailItemHtml(e){
+    return '<div class="email-item" data-id="' + escapeHtml(e.id) + '">' +
+      '<span class="email-dot" style="background:' + e.contaCor + '"></span>' +
+      '<div class="email-body">' +
+        '<div class="email-top"><span class="email-from">' + escapeHtml(e.remetente||"") + '</span><span class="email-time">' + relativeTime(e.data) + "</span></div>" +
+        '<div class="email-summary">' + escapeHtml(e.resumo || e.assunto || "") + "</div>" +
+        '<div class="email-full">' + escapeHtml(e.trecho||"") + "</div>" +
+      "</div>" +
+    "</div>";
+  }
+
+  function buildEmailHtml(buckets, errors){
+    let html = "";
+    if(errors && errors.length){
+      html += '<div class="panel-warning">' + errors.map(function(e){ return 'Conta "' + escapeHtml(e.acc) + '": ' + escapeHtml(e.msg); }).join("<br>") + "</div>";
+    }
+    html += '<div class="email-section email-acao"><div class="email-section-title">⚡ AÇÃO (' + buckets.acao.length + ")</div>" +
+      buckets.acao.map(emailItemHtml).join("") +
+      (buckets.acao.length===0 ? '<div class="panel-empty-mini">Nada pedindo ação agora.</div>' : "") + "</div>";
+    html += '<div class="email-section email-info"><div class="email-section-title">INFO (' + buckets.info.length + ")</div>" +
+      buckets.info.map(emailItemHtml).join("") + "</div>";
+    html += '<details class="email-section email-ruido"><summary class="email-section-title">RUÍDO (' + buckets.ruido.length + ")</summary>" +
+      buckets.ruido.map(emailItemHtml).join("") + "</details>";
+    return html;
+  }
+
+  async function renderEmailPanel(){
+    const el = document.getElementById("panel-emails");
+    if(!el) return;
+    const accounts = loadEmailAccounts().filter(function(a){ return a.email && a.senhaApp; });
+    if(accounts.length === 0){
+      el.innerHTML = emptyStateHtml("Nenhuma conta de e-mail configurada.", "Clique em ⚙ e cole seu e-mail + senha de app.");
+      updateEmailBadge(0);
+      return;
+    }
+    el.innerHTML = '<div class="panel-loading">Carregando e-mails...</div>';
+    let allEmails = [], errors = [];
+    for(const acc of accounts){
+      try{
+        const emails = await fetchAccountEmailsFromAntenna(acc);
+        allEmails = allEmails.concat(emails);
+      }catch(e){
+        errors.push({ acc: acc.nome, msg: e.message });
+      }
+    }
+    if(allEmails.length === 0 && errors.length === accounts.length){
+      el.innerHTML = antennaOfflineHtml();
+      updateEmailBadge(0);
+      return;
+    }
+    const cache = await triageBatch(allEmails);
+    const buckets = { acao:[], info:[], ruido:[] };
+    allEmails.forEach(function(e){
+      const t = cache[e.id] || { balde:"info", resumo:e.assunto };
+      const bal = buckets[t.balde] ? t.balde : "info";
+      buckets[bal].push(Object.assign({}, e, { resumo: t.resumo }));
+    });
+    ["acao","info","ruido"].forEach(function(k){ buckets[k].sort(function(a,b){ return new Date(b.data) - new Date(a.data); }); });
+    lastEmailData = buckets;
+    el.innerHTML = buildEmailHtml(buckets, errors);
+    updateEmailBadge(buckets.acao.length);
+  }
+
+  async function speakEmailSummary(){
+    await renderEmailPanel();
+    const b = lastEmailData;
+    let text = "Você tem " + b.acao.length + " e-mails pedindo ação, " + b.info.length + " informativos e " + b.ruido.length + " de ruído.";
+    if(b.acao.length) text += " Os de ação são: " + b.acao.slice(0,3).map(function(e){ return e.resumo; }).join("; ") + ".";
+    await speakLocal(text);
+  }
+  async function speakActionEmails(){
+    await renderEmailPanel();
+    const b = lastEmailData;
+    if(!b.acao || b.acao.length === 0){ await speakLocal("Nenhum e-mail pedindo ação agora. Pode respirar."); return; }
+    await speakLocal("Você tem " + b.acao.length + " e-mail" + (b.acao.length>1?"s":"") + " pedindo ação: " + b.acao.map(function(e){ return e.resumo; }).join("; ") + ".");
+  }
+
+  /* ============ MÓDULO NOTÍCIAS ============ */
+  function loadNewsTopics(){
+    try{ const p = JSON.parse(localStorage.getItem("jarvis_news_topics")); if(Array.isArray(p) && p.length) return p; }catch(e){}
+    return DEFAULT_NEWS_TOPICS.slice();
+  }
+  function saveNewsTopics(list){ localStorage.setItem("jarvis_news_topics", JSON.stringify(list)); }
+  function loadNewsCache(){ try{ return JSON.parse(localStorage.getItem("jarvis_news_cache")) || {}; }catch(e){ return {}; } }
+  function saveNewsCache(c){ localStorage.setItem("jarvis_news_cache", JSON.stringify(c)); }
+
+  function cleanNewsTitle(raw){
+    const idx = raw.lastIndexOf(" - ");
+    if(idx !== -1) return { titulo: raw.slice(0, idx).trim(), fonte: raw.slice(idx+3).trim() };
+    return { titulo: raw.trim(), fonte: "" };
+  }
+
+  async function fetchNewsForTopic(topic, force){
+    const eco = loadEconomyMode();
+    const cache = loadNewsCache();
+    const cached = cache[topic];
+    if(!force && eco && cached && (Date.now() - cached.fetchedAt) < NEWS_REFRESH_MS){
+      return cached.items;
+    }
+    const rssUrl = "https://news.google.com/rss/search?q=" + encodeURIComponent(topic) + "&hl=pt-BR&gl=BR&ceid=BR:pt-419";
+    const res = await fetchTimeout(ANTENNA_BASE + "/proxy?url=" + encodeURIComponent(rssUrl), {}, 15000);
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const xmlText = await res.text();
+    const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+    const itemsEls = Array.prototype.slice.call(doc.querySelectorAll("item")).slice(0, 5);
+    const items = itemsEls.map(function(it){
+      const titleRaw = (it.querySelector("title") || {}).textContent || "";
+      const link = (it.querySelector("link") || {}).textContent || "";
+      const pubDate = (it.querySelector("pubDate") || {}).textContent || "";
+      const sourceEl = it.querySelector("source");
+      const cleaned = cleanNewsTitle(titleRaw);
+      return { titulo: cleaned.titulo, fonte: sourceEl ? sourceEl.textContent : cleaned.fonte, link: link, data: pubDate };
+    });
+    cache[topic] = { items: items, fetchedAt: Date.now() };
+    saveNewsCache(cache);
+    return items;
+  }
+
+  async function renderNewsPanel(force){
+    const el = document.getElementById("panel-news");
+    if(!el) return;
+    const topics = loadNewsTopics();
+    el.innerHTML = '<div class="panel-loading">Carregando notícias...</div>';
+    let html = "", anyOk = false;
+    for(const topic of topics){
+      try{
+        const items = await fetchNewsForTopic(topic, force);
+        anyOk = true;
+        html += '<div class="news-topic"><div class="news-topic-title">' + escapeHtml(topic.toUpperCase()) + "</div>" +
+          items.map(function(it){
+            return '<a class="news-item" href="' + escapeHtml(it.link) + '" target="_blank" rel="noopener">' +
+              '<span class="news-item-title">' + escapeHtml(it.titulo) + "</span>" +
+              '<span class="news-item-meta">' + escapeHtml(it.fonte) + " · " + relativeTime(new Date(it.data).toISOString()) + "</span>" +
+            "</a>";
+          }).join("") +
+        "</div>";
+      }catch(e){
+        html += '<div class="news-topic"><div class="news-topic-title">' + escapeHtml(topic.toUpperCase()) + '</div><div class="panel-empty-mini">Não consegui buscar agora.</div></div>';
+      }
+    }
+    if(!anyOk){ el.innerHTML = antennaOfflineHtml(); return; }
+    el.innerHTML = html;
+  }
+
+  async function speakAllNews(){
+    const topics = loadNewsTopics();
+    const partes = [];
+    for(const topic of topics){
+      try{
+        const items = await fetchNewsForTopic(topic, false);
+        if(items.length) partes.push("Em " + topic + ": " + items[0].titulo + ".");
+      }catch(e){}
+    }
+    await speakLocal(partes.length ? partes.join(" ") : "Não consegui buscar notícias agora.");
+  }
+  async function speakNewsTopic(topic){
+    try{
+      const items = await fetchNewsForTopic(topic, false);
+      if(!items.length){ await speakLocal("Não achei notícias sobre " + topic + " agora."); return; }
+      await speakLocal("Sobre " + topic + ": " + items.slice(0,3).map(function(i){ return i.titulo; }).join("; ") + ".");
+    }catch(e){
+      await speakLocal("Não consegui buscar notícias agora.");
+    }
+  }
+
+  /* ============ CLIMA (Open-Meteo) ============ */
+  function loadWeatherCity(){ return localStorage.getItem("jarvis_weather_city") || "Curitiba"; }
+  function loadWeatherLatLon(){ try{ return JSON.parse(localStorage.getItem("jarvis_weather_latlon")); }catch(e){ return null; } }
+  function saveWeatherLatLon(v){ localStorage.setItem("jarvis_weather_latlon", JSON.stringify(v)); }
+
+  async function getWeatherLatLon(){
+    const city = loadWeatherCity();
+    const cached = loadWeatherLatLon();
+    if(cached && cached.city === city) return cached;
+    const res = await fetchTimeout("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=pt&format=json", {}, 8000);
+    const data = await res.json();
+    if(!data.results || !data.results.length) throw new Error("Cidade não encontrada");
+    const ll = { lat: data.results[0].latitude, lon: data.results[0].longitude, city: city };
+    saveWeatherLatLon(ll);
+    return ll;
+  }
+  function weatherCodeToText(code){
+    const map = {
+      0:"céu limpo", 1:"poucas nuvens", 2:"parcialmente nublado", 3:"nublado",
+      45:"neblina", 48:"neblina com geada", 51:"garoa fraca", 53:"garoa", 55:"garoa forte",
+      61:"chuva fraca", 63:"chuva", 65:"chuva forte", 71:"neve fraca", 73:"neve", 75:"neve forte",
+      80:"pancadas de chuva", 81:"pancadas de chuva", 82:"pancadas fortes de chuva",
+      95:"tempestade", 96:"tempestade com granizo", 99:"tempestade forte com granizo"
+    };
+    return map[code] || "tempo variável";
+  }
+  async function getTodayWeather(){
+    const ll = await getWeatherLatLon();
+    const res = await fetchTimeout("https://api.open-meteo.com/v1/forecast?latitude=" + ll.lat + "&longitude=" + ll.lon + "&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto", {}, 8000);
+    const data = await res.json();
+    return { max: data.daily.temperature_2m_max[0], min: data.daily.temperature_2m_min[0], desc: weatherCodeToText(data.daily.weathercode[0]) };
+  }
+
+  /* ============ MORNING DIGEST ============ */
+  function lastDigestDate(){ return localStorage.getItem("jarvis_last_digest"); }
+  function setLastDigestDate(d){ localStorage.setItem("jarvis_last_digest", d); }
+  function todayStr(){ const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function getFocusMetas(){ return NOTES.filter(function(n){ return n.area === "metas"; }).slice(0,2); }
+
+  async function buildDigestContext(){
+    const now = new Date();
+    const weekday = WEEKDAYS_PT[now.getDay()];
+    const dd = String(now.getDate()).padStart(2,"0");
+    const mm = String(now.getMonth()+1).padStart(2,"0");
+
+    let agendaHoje = [];
+    try{ const data = await loadAllCalendarEvents(); agendaHoje = data.events.filter(function(e){ return sameDay(e.start, now); }).slice(0,15); }catch(e){}
+
+    let emailCount = 0, acaoResumos = [];
+    try{
+      const accounts = loadEmailAccounts().filter(function(a){ return a.email && a.senhaApp; });
+      let all = [];
+      for(const acc of accounts){ try{ all = all.concat(await fetchAccountEmailsFromAntenna(acc)); }catch(e){} }
+      emailCount = all.length;
+      const cache = await triageBatch(all);
+      acaoResumos = all.filter(function(e){ return cache[e.id] && cache[e.id].balde === "acao"; }).map(function(e){ return cache[e.id].resumo; });
+    }catch(e){}
+
+    const manchetes = {};
+    for(const topic of loadNewsTopics()){
+      try{ manchetes[topic] = (await fetchNewsForTopic(topic, false)).slice(0,3).map(function(i){ return i.titulo; }); }
+      catch(e){ manchetes[topic] = []; }
+    }
+
+    let clima = null;
+    try{ clima = await getTodayWeather(); }catch(e){}
+
+    return { weekday: weekday, dd: dd, mm: mm, agendaHoje: agendaHoje, emailCount: emailCount, acaoResumos: acaoResumos, manchetes: manchetes, clima: clima, metas: getFocusMetas() };
+  }
+
+  function buildOfflineDigestText(ctx){
+    const parts = [];
+    parts.push("Bom dia, " + CONFIG.address + ". Hoje é " + ctx.weekday.toLowerCase() + ", " + ctx.dd + "/" + ctx.mm + ".");
+    if(ctx.clima) parts.push("O tempo em " + loadWeatherCity() + " fica entre " + Math.round(ctx.clima.min) + " e " + Math.round(ctx.clima.max) + " graus, com " + ctx.clima.desc + ".");
+    if(ctx.agendaHoje.length){
+      parts.push("Você tem " + ctx.agendaHoje.length + " compromisso" + (ctx.agendaHoje.length>1?"s":"") + " hoje: " + ctx.agendaHoje.map(function(e){ return formatEventTime(e) + " " + e.summary; }).join(", ") + ".");
+    } else {
+      parts.push("Sua agenda de hoje está livre.");
+    }
+    if(ctx.acaoResumos.length){
+      parts.push("Você tem " + ctx.acaoResumos.length + " e-mail" + (ctx.acaoResumos.length>1?"s":"") + " pedindo ação: " + ctx.acaoResumos.slice(0,3).join("; ") + ".");
+    } else {
+      parts.push("Nenhum e-mail pedindo ação agora.");
+    }
+    Object.keys(ctx.manchetes).forEach(function(topic){ if(ctx.manchetes[topic].length) parts.push("Em " + topic + ": " + ctx.manchetes[topic][0] + "."); });
+    if(ctx.metas.length) parts.push("Foco de hoje: " + ctx.metas[0].title + ".");
+    return parts.join(" ");
+  }
+
+  async function generateDigest(size){
+    size = size || "curto";
+    const ctx = await buildDigestContext();
+    if(!apiKey) return { text: buildOfflineDigestText(ctx), offline: true };
+
+    const compact = {
+      data: ctx.weekday + " " + ctx.dd + "/" + ctx.mm,
+      clima: ctx.clima ? (Math.round(ctx.clima.min)+"-"+Math.round(ctx.clima.max)+"°C, "+ctx.clima.desc) : null,
+      agenda: ctx.agendaHoje.map(function(e){ return formatEventTime(e)+" "+e.summary; }),
+      emails_total: ctx.emailCount,
+      emails_acao: ctx.acaoResumos,
+      manchetes: ctx.manchetes,
+      metas: ctx.metas.map(function(m){ return m.title + ": " + m.body; })
+    };
+    const sysPrompt = "Você é " + CONFIG.name + ", assistente de voz com personalidade " + CONFIG.persona + " que trata o usuário por \"" + CONFIG.address + "\". Monte um briefing matinal " +
+      (size === "curto" ? "curto (cerca de 30 segundos falado, 3 a 5 frases)" : "médio (cerca de 1 minuto falado, 6 a 9 frases)") +
+      ", natural, falável, em português do Brasil, sem markdown, sem emojis, terminando com uma frase de foco do dia conectada às metas.";
+
+    try{
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "x-api-key": apiKey,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true",
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          model: CONFIG.model,
+          max_tokens: size === "curto" ? 500 : 800,
+          system: sysPrompt,
+          messages: [{ role:"user", content: "Dados de hoje: " + JSON.stringify(compact) }]
+        })
+      });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const text = (data.content && data.content[0] && data.content[0].text) || "";
+      if(!text) throw new Error("vazio");
+      return { text: text, offline: false };
+    }catch(e){
+      return { text: buildOfflineDigestText(ctx), offline: true };
+    }
+  }
+
+  function showDigestPanel(text){
+    const el = document.getElementById("panel-digest");
+    if(!el) return;
+    el.innerHTML = '<div class="digest-card">' +
+      '<div class="digest-date">' + new Date().toLocaleDateString("pt-BR", { weekday:"long", day:"2-digit", month:"2-digit" }) + "</div>" +
+      '<div class="digest-text">' + escapeHtml(text) + "</div>" +
+      '<button class="digest-replay" type="button" id="btn-digest-replay">🔊 Ouvir de novo</button>' +
+    "</div>";
+    const btn = document.getElementById("btn-digest-replay");
+    if(btn) btn.addEventListener("click", function(){ speak(text); });
+    switchTab("digest");
+  }
+  function initDigestPanelIdle(){
+    const el = document.getElementById("panel-digest");
+    if(!el || el.innerHTML.trim()) return;
+    el.innerHTML = '<div class="panel-empty"><div class="panel-empty-title">Nenhum briefing gerado hoje.</div>' +
+      '<button class="digest-generate-btn" type="button" id="btn-generate-digest">🌅 Gerar meu briefing</button></div>';
+    const btn = document.getElementById("btn-generate-digest");
+    if(btn) btn.addEventListener("click", function(){ runMorningDigest(false); });
+  }
+
+  async function runMorningDigest(auto){
+    const today = todayStr();
+    if(auto && loadEconomyMode() && lastDigestDate() === today) return;
+    if(busy) return;
+    busy = true;
+    setStatus("Montando seu briefing...");
+    setOrbState("thinking");
+    try{
+      const result = await generateDigest("curto");
+      setLastDigestDate(today);
+      showDigestPanel(result.text);
+      showAssistantLine(result.text.length > 140 ? result.text.slice(0,140)+"…" : result.text);
+      setOrbState("speaking");
+      setStatus("Falando...");
+      speak(result.text, function(){
+        busy = false;
+        setOrbState("idle");
+        setStatus("Ouvindo...");
+        resumeListening();
+      });
+    }catch(e){
+      busy = false;
+      setOrbState("idle");
+      setStatus("Não consegui montar o briefing agora.");
+      resumeListening();
+    }
+  }
+
+  /* ============ ROTEADOR DE COMANDOS LOCAIS ============ */
+  async function tryLocalCommand(userText){
+    if(!loadEconomyMode()) return false;
+    const norm = normalize(userText);
+
+    if(/\bbom dia\b/.test(norm)){
+      showUserLine(userText);
+      runMorningDigest(false);
+      return true;
+    }
+    if(/atualizar e.?mails?/.test(norm)){
+      showUserLine(userText);
+      switchTab("emails");
+      await speakLocal("Atualizando seus e-mails.");
+      renderEmailPanel();
+      return true;
+    }
+    if(/atualizar not[ií]cias/.test(norm)){
+      showUserLine(userText);
+      switchTab("news");
+      await speakLocal("Atualizando as notícias.");
+      renderNewsPanel(true);
+      return true;
+    }
+    if(/minha agenda|o que eu tenho hoje|agenda de hoje/.test(norm)){
+      showUserLine(userText);
+      switchTab("agenda");
+      await speakTodayAgenda();
+      return true;
+    }
+    if(/pr[oó]xim[oa] (compromisso|reuni[aã]o|evento)/.test(norm)){
+      showUserLine(userText);
+      await speakNextEvent();
+      return true;
+    }
+    if(/agenda da semana/.test(norm)){
+      showUserLine(userText);
+      switchTab("agenda");
+      await speakWeekAgenda();
+      return true;
+    }
+    if(/tem e.?mail importante|e.?mail importante/.test(norm)){
+      showUserLine(userText);
+      switchTab("emails");
+      await speakActionEmails();
+      return true;
+    }
+    if(/meus e.?mails/.test(norm)){
+      showUserLine(userText);
+      switchTab("emails");
+      await speakEmailSummary();
+      return true;
+    }
+    const newsTopicMatch = norm.match(/not[ií]cias de (.+)/);
+    if(newsTopicMatch){
+      showUserLine(userText);
+      switchTab("news");
+      await speakNewsTopic(newsTopicMatch[1].trim());
+      return true;
+    }
+    if(/^not[ií]cias\b/.test(norm)){
+      showUserLine(userText);
+      switchTab("news");
+      await speakAllNews();
+      return true;
+    }
+    return false;
+  }
+
+  function buildSystemPrompt(){
+    const base = buildSystemPromptBase();
+    const now = new Date();
+    let agendaLine = "Agenda de hoje: (não configurada ou antena offline).";
+    if(lastAgendaData && lastAgendaData.events){
+      const hoje = lastAgendaData.events.filter(function(e){ return sameDay(e.start, now); });
+      agendaLine = hoje.length
+        ? ("Agenda de hoje: " + hoje.map(function(e){ return formatEventTime(e) + " " + e.summary; }).join(" · "))
+        : "Agenda de hoje: livre.";
+    }
+    const acaoCount = (lastEmailData && lastEmailData.acao) ? lastEmailData.acao.length : 0;
+    const emailLine = "E-mails pedindo ação: " + acaoCount + ".";
+    const capabilitiesLine = 'Você agora também tem acesso a: agenda (Google Agenda mesclada de várias contas), e-mails triados em ação/info/ruído, notícias por assunto e um briefing matinal (Morning Digest). Se perguntarem o que você sabe fazer, cite esses comandos: "minha agenda", "próximo compromisso", "agenda da semana", "meus e-mails", "tem e-mail importante?", "notícias", "notícias de [assunto]", "bom dia" para o briefing, e "atualizar e-mails" / "atualizar notícias".';
+    return base + "\n\n" + agendaLine + "\n" + emailLine + "\n" + capabilitiesLine;
+  }
+
+  async function sendToClaude(userText){
+    if(!userText) return;
+    const handled = await tryLocalCommand(userText);
+    if(handled) return;
+    return sendToClaudeAPI(userText);
+  }
+
+  /* ============ CONFIGURAÇÕES (⚙) ============ */
+  function renderCalendarsSettings(){
+    const el = document.getElementById("calendars-list");
+    el.innerHTML = pendingCalendars.map(function(c){
+      return '<div class="settings-row" data-id="' + c.id + '">' +
+        '<input type="color" class="row-color" value="' + c.cor + '">' +
+        '<input type="text" class="row-name" placeholder="nome" value="' + escapeHtml(c.nome) + '">' +
+        '<input type="text" class="row-link" placeholder="endereço secreto iCal" value="' + escapeHtml(c.ics||"") + '">' +
+        '<button type="button" class="row-remove">✕</button>' +
+      "</div>";
+    }).join("");
+    Array.prototype.forEach.call(el.querySelectorAll(".settings-row"), function(row){
+      const id = row.getAttribute("data-id");
+      row.querySelector(".row-color").addEventListener("input", function(e){ updatePendingCalendar(id, { cor: e.target.value }); });
+      row.querySelector(".row-name").addEventListener("input", function(e){ updatePendingCalendar(id, { nome: e.target.value }); });
+      row.querySelector(".row-link").addEventListener("input", function(e){ updatePendingCalendar(id, { ics: e.target.value.trim() }); });
+      row.querySelector(".row-remove").addEventListener("click", function(){ pendingCalendars = pendingCalendars.filter(function(c){ return c.id !== id; }); renderCalendarsSettings(); });
+    });
+  }
+  function updatePendingCalendar(id, patch){
+    const c = pendingCalendars.find(function(x){ return x.id === id; });
+    if(c) Object.assign(c, patch);
+  }
+
+  function renderEmailsSettings(){
+    const el = document.getElementById("emails-list");
+    el.innerHTML = pendingEmails.map(function(a){
+      return '<div class="settings-row settings-row-email" data-id="' + a.id + '">' +
+        '<input type="color" class="row-color" value="' + a.cor + '">' +
+        '<input type="text" class="row-name" placeholder="apelido" value="' + escapeHtml(a.nome) + '">' +
+        '<input type="email" class="row-email" placeholder="seuemail@gmail.com" value="' + escapeHtml(a.email||"") + '">' +
+        '<input type="password" class="row-pass" placeholder="senha de app (16 letras)" value="' + escapeHtml(a.senhaApp||"") + '">' +
+        '<button type="button" class="row-remove">✕</button>' +
+      "</div>";
+    }).join("");
+    Array.prototype.forEach.call(el.querySelectorAll(".settings-row-email"), function(row){
+      const id = row.getAttribute("data-id");
+      row.querySelector(".row-color").addEventListener("input", function(e){ updatePendingEmail(id, { cor: e.target.value }); });
+      row.querySelector(".row-name").addEventListener("input", function(e){ updatePendingEmail(id, { nome: e.target.value }); });
+      row.querySelector(".row-email").addEventListener("input", function(e){ updatePendingEmail(id, { email: e.target.value.trim() }); });
+      row.querySelector(".row-pass").addEventListener("input", function(e){ updatePendingEmail(id, { senhaApp: e.target.value.replace(/\s+/g,"") }); });
+      row.querySelector(".row-remove").addEventListener("click", function(){ pendingEmails = pendingEmails.filter(function(a){ return a.id !== id; }); renderEmailsSettings(); });
+    });
+  }
+  function updatePendingEmail(id, patch){
+    const a = pendingEmails.find(function(x){ return x.id === id; });
+    if(a) Object.assign(a, patch);
+  }
+
+  function renderTopicsSettings(){
+    const el = document.getElementById("topics-list");
+    el.innerHTML = pendingTopics.map(function(t, i){
+      return '<span class="topic-chip">' + escapeHtml(t) + ' <button type="button" class="topic-remove" data-i="' + i + '">✕</button></span>';
+    }).join("");
+    Array.prototype.forEach.call(el.querySelectorAll(".topic-remove"), function(btn){
+      btn.addEventListener("click", function(){ pendingTopics.splice(parseInt(btn.getAttribute("data-i"),10), 1); renderTopicsSettings(); });
+    });
+  }
+
+  function openSettings(){
+    pendingCalendars = loadCalendars().map(function(c){ return Object.assign({}, c); });
+    pendingEmails = loadEmailAccounts().map(function(a){ return Object.assign({}, a); });
+    pendingTopics = loadNewsTopics().slice();
+    renderCalendarsSettings();
+    renderEmailsSettings();
+    renderTopicsSettings();
+    const tier = loadModelTier();
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="model-tier"]'), function(r){ r.checked = (r.value === tier); });
+    document.getElementById("economy-toggle").checked = loadEconomyMode();
+    document.getElementById("settings-overlay").classList.remove("hidden");
+  }
+  function closeSettings(){ document.getElementById("settings-overlay").classList.add("hidden"); }
+
   /* ============ INIT ============ */
   function initApp(){
     NOTES = loadNotes();
@@ -810,6 +1928,11 @@
     renderGraph();
     requestAnimationFrame(animatePulses);
     setupRecognition();
+
+    renderAgendaPanel();
+    renderEmailPanel();
+    renderNewsPanel(false);
+    initDigestPanelIdle();
 
     busy = true;
     setOrbState("speaking");
@@ -821,10 +1944,15 @@
       setOrbState("idle");
       setStatus("Ouvindo...");
       startRecognitionSafe();
+      if(todayStr() !== lastDigestDate()){
+        runMorningDigest(true);
+      }
     });
   }
 
   document.addEventListener("DOMContentLoaded", function(){
+    CONFIG.model = MODEL_OPTIONS[loadModelTier()] || CONFIG.model;
+
     document.getElementById("boot-name").textContent = CONFIG.name.toUpperCase();
     document.getElementById("activate-name").textContent = CONFIG.name.toUpperCase();
     document.getElementById("app-header-name").textContent = CONFIG.name.toUpperCase();
@@ -921,6 +2049,49 @@
       }
       closeEditor();
     });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".tab-btn"), function(btn){
+      btn.addEventListener("click", function(){ switchTab(btn.getAttribute("data-tab")); });
+    });
+
+    document.getElementById("panel-emails").addEventListener("click", function(e){
+      const item = e.target.closest(".email-item");
+      if(item) item.classList.toggle("expanded");
+    });
+
+    document.getElementById("btn-settings").addEventListener("click", openSettings);
+    document.getElementById("settings-close").addEventListener("click", closeSettings);
+
+    document.getElementById("btn-add-calendar").addEventListener("click", function(){
+      pendingCalendars.push({ id:"cal_"+Date.now(), nome:"Nova Agenda", cor:"#00d4ff", ics:"" });
+      renderCalendarsSettings();
+    });
+    document.getElementById("btn-add-email").addEventListener("click", function(){
+      pendingEmails.push({ id:"em_"+Date.now(), nome:"Nova Conta", cor:"#00d4ff", email:"", senhaApp:"", host:"imap.gmail.com" });
+      renderEmailsSettings();
+    });
+    document.getElementById("btn-add-topic").addEventListener("click", function(){
+      const input = document.getElementById("new-topic-input");
+      const v = input.value.trim();
+      if(v){ pendingTopics.push(v); input.value = ""; renderTopicsSettings(); }
+    });
+
+    document.getElementById("settings-save").addEventListener("click", function(){
+      saveCalendars(pendingCalendars);
+      saveEmailAccounts(pendingEmails);
+      saveNewsTopics(pendingTopics);
+      const tierEl = document.querySelector('input[name="model-tier"]:checked');
+      if(tierEl) saveModelTier(tierEl.value);
+      saveEconomyMode(document.getElementById("economy-toggle").checked);
+      closeSettings();
+      renderAgendaPanel();
+      renderEmailPanel();
+      renderNewsPanel(true);
+    });
+
+    setInterval(function(){ if(loadCalendars().some(function(c){ return c.ics; })) renderAgendaPanel(); }, 10*60*1000);
+    setInterval(function(){ if(loadEmailAccounts().some(function(a){ return a.email && a.senhaApp; })) renderEmailPanel(); }, 15*60*1000);
+    setInterval(function(){ renderNewsPanel(false); }, NEWS_REFRESH_MS);
   });
 })();
 </script>
