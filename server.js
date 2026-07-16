@@ -4,6 +4,8 @@
  * Escuta na porta 4242 em todas as interfaces (localhost + rede local), pra dar pra
  * acessar tanto do navegador desta máquina quanto de outro aparelho (ex: celular) na
  * mesma Wi-Fi. Faz duas coisas:
+ *   GET  /ou /cerebro.html -> serve o próprio cerebro.html (pra abrir de outro aparelho
+ *                             direto pelo navegador, sem precisar baixar o arquivo nele)
  *   GET  /proxy?url=...  -> libera CORS pra buscar agenda (iCal) e notícias (Google News RSS)
  *   POST /emails         -> conecta via IMAP (TLS) e devolve e-mails recentes, só leitura
  */
@@ -12,6 +14,12 @@ import http from "node:http";
 import https from "node:https";
 import tls from "node:tls";
 import os from "node:os";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CEREBRO_HTML_PATH = path.join(__dirname, "cerebro.html");
 
 const PORT = 4242;
 const ALLOWED_PROXY_HOSTS = ["calendar.google.com", "news.google.com"];
@@ -418,6 +426,19 @@ const server = http.createServer(function(req, res){
   let parsedUrl;
   try{ parsedUrl = new URL(req.url, "http://127.0.0.1:" + PORT); }
   catch(e){ res.writeHead(400); res.end("Requisição inválida"); return; }
+
+  if(req.method === "GET" && (parsedUrl.pathname === "/" || parsedUrl.pathname === "/cerebro.html")){
+    fs.readFile(CEREBRO_HTML_PATH, function(err, data){
+      if(err){
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("cerebro.html não encontrado na mesma pasta do server.js");
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(data);
+    });
+    return;
+  }
 
   if(req.method === "GET" && parsedUrl.pathname === "/proxy"){
     handleProxy(parsedUrl, res);

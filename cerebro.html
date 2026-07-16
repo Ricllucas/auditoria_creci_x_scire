@@ -551,7 +551,9 @@
   /* ============ MÓDULOS: STATE ============ */
   function loadAntennaBase(){
     const v = localStorage.getItem("jarvis_antenna_url");
-    return (v && v.trim()) ? v.trim().replace(/\/$/, "") : "http://127.0.0.1:4242";
+    if(v && v.trim()) return v.trim().replace(/\/$/, "");
+    if(location.protocol.indexOf("http") === 0) return "";
+    return "http://127.0.0.1:4242";
   }
   function saveAntennaBase(v){
     localStorage.setItem("jarvis_antenna_url", (v || "").trim().replace(/\/$/, ""));
@@ -1922,7 +1924,9 @@
   }
 
   function openSettings(){
-    document.getElementById("antenna-url-input").value = ANTENNA_BASE;
+    const antennaInputEl = document.getElementById("antenna-url-input");
+    antennaInputEl.value = ANTENNA_BASE;
+    antennaInputEl.placeholder = ANTENNA_BASE ? ANTENNA_BASE : ("automático — " + location.origin);
     pendingCalendars = loadCalendars().map(function(c){ return Object.assign({}, c); });
     pendingEmails = loadEmailAccounts().map(function(a){ return Object.assign({}, a); });
     pendingTopics = loadNewsTopics().slice();
